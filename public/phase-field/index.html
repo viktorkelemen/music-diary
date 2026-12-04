@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="Play a browser study of the Fancyyyyy K-Accumulator complex oscillator.">
+  <title>Phase Field · K-Accumulator study</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="instrument">
+    <header class="masthead">
+      <div class="title">
+        <p>K-Accumulator study</p>
+        <h1>Phase Field<span>.</span></h1>
+      </div>
+      <div class="transport">
+        <label class="preset">Patch <select id="preset"></select></label>
+        <button id="audio" class="primary" type="button">Start audio</button>
+      </div>
+    </header>
+    <p id="audio-error" class="error" role="alert" hidden></p>
+
+    <section class="display" aria-label="Oscilloscope">
+      <div class="display-top">
+        <div class="display-label"><i id="status-light"></i><span id="audio-state" role="status">Audio stopped</span></div>
+        <div class="scope-tabs" aria-label="Scope view">
+          <button type="button" id="scope-time" aria-pressed="true">Time</button>
+          <button type="button" id="scope-xy" aria-pressed="false">XY</button>
+        </div>
+      </div>
+      <canvas id="scope" role="img" aria-label="Sine and cosine output traces"></canvas>
+      <div class="display-bottom">
+        <div id="scope-legend" class="legend"><span><i></i>Sine / L</span><span><i></i>Cosine / R</span></div>
+        <output id="frequency-readout" aria-live="off">110.00 Hz</output>
+        <div id="peak" class="peak" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="synthesis-grid">
+      <section class="panel oscillator" aria-labelledby="osc-title">
+        <div class="panel-heading"><h2 id="osc-title">Oscillator</h2><span id="mode-badge" class="mode-badge">FBPM</span></div>
+        <div id="modes" class="modes" aria-label="Morph positions"></div>
+        <div id="osc-controls" class="controls"></div>
+        <p id="mode-info" class="mode-info"></p>
+      </section>
+      <section class="panel pitch-panel" aria-labelledby="pitch-title">
+        <div class="panel-heading"><h2 id="pitch-title">Root &amp; Mod</h2></div>
+        <div id="pitch-controls" class="controls"></div>
+        <div id="pitch-options" class="options"></div>
+      </section>
+      <section class="panel ufg-panel" aria-labelledby="ufg-title">
+        <div class="panel-heading"><h2 id="ufg-title">Universal function generator</h2><i id="ufg-level" class="signal-light" aria-hidden="true"></i></div>
+        <div id="ufg-controls" class="controls"></div>
+        <div id="ufg-options" class="options"></div>
+        <button id="trigger" type="button" class="secondary trigger">Trigger</button>
+      </section>
+      <section class="panel delta-panel" aria-labelledby="delta-title">
+        <div class="panel-heading"><h2 id="delta-title">Delta-sigma pattern</h2><output id="step-readout" aria-live="off">1 / 8</output></div>
+        <div id="pattern" class="pattern" role="img" aria-label="16-step pattern"></div>
+        <div id="delta-controls" class="controls"></div>
+        <div class="pattern-actions">
+          <button type="button" class="secondary" data-pattern="write">Write step</button>
+          <button type="button" class="secondary" data-pattern="restore">Restore step</button>
+          <button type="button" class="secondary" data-pattern="regenerate">New pattern</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel routing" aria-labelledby="routing-title">
+      <div class="panel-heading"><h2 id="routing-title">Modulation routing</h2></div>
+      <div id="routing-controls"></div>
+    </section>
+
+    <section class="panel keyboard" aria-labelledby="keyboard-title">
+      <div class="panel-heading">
+        <h2 id="keyboard-title">Play</h2>
+        <div id="play-options" class="options"></div>
+      </div>
+      <div id="keys" class="keys" aria-label="Chromatic keyboard"></div>
+      <p class="keyboard-help">Play with A W S E D F T G Y H U J K.</p>
+    </section>
+
+    <footer>
+      <p>Independent Web Audio reimplementation. <a href="./notes.html">Firmware and implementation notes</a></p>
+      <a href="https://www.fancysynthesis.net/">Fancyyyyy K-Accumulator</a>
+    </footer>
+  </main>
+</body>
+</html>

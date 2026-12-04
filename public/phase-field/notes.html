@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmware and implementation notes · Phase Field</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="notes">
+    <a href="./">Back to Phase Field</a>
+    <h1>Implementation notes</h1>
+    <p>Phase Field is an independent Web Audio interpretation of the Fancyyyyy K-Accumulator. The oscillator and UFG firmware release files are separate raw STM32 images for two Daisy Seed boards. The official catalog supplies the images and their checksums. The browser engine is an original implementation of the signal paths described in the quick-start guide.</p>
+    <h2>Signal paths</h2>
+    <p>The audio worklet renders a sine/cosine pair with shared phase modulation, harmonic shifting and folding. Morph interpolates the routing gains across eight positions. Root can set the oscillator tuning and the function generator rate. The UFG can cycle or respond to a trigger, control amplitude and phase sync, and clock the delta-sigma pattern. Each modulation destination has its own source and bipolar amount.</p>
+    <h2>Differences from the module</h2>
+    <p>The wavefold, filter and feedback coefficients, envelope curves, quantizer scale set, and delta-sigma patterns are approximations. The routing menu covers internal modulation. Physical CV jacks, external audio sync and tracking, and the hardware calibration are outside this implementation.</p>
+    <h2>References</h2>
+    <ul>
+      <li><a href="https://www.fancysynthesis.net/_files/ugd/2321ab_d99d635510ef4795980437ffb4fad49a.pdf">K-Accumulator quick-start guide</a></li>
+      <li><a href="https://firmware.fancysynthesis.net/catalog/manifest.json">Official firmware catalog</a></li>
+      <li><a href="https://firmware.fancysynthesis.net/">Official firmware programmer</a></li>
+    </ul>
+  </main>
+</body>
+</html>
