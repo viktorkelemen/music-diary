@@ -6,4 +6,4 @@ tags:
 videoUrl: "https://youtube.com/shorts/udQ6DXjFu68?feature=share"
 ---
 
-Bright green clusters drift across a dark field in this short audiovisual study.
+The sound comes from a patch that uses a form of pulsar synthesis with a feedback loop. For the visuals, I wanted something lush and green, like the understory of a jungle.
