@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Posterlab</title>
+    <script type="module" crossorigin src="./assets/index-DVgqh7j1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/inter-DmrgA3fT.js">
+    <link rel="modulepreload" crossorigin href="./assets/bodoni-moda-CKgFl368.js">
+    <link rel="modulepreload" crossorigin href="./assets/space-grotesk-CsqCodlb.js">
+    <link rel="modulepreload" crossorigin href="./assets/ibm-plex-mono-CKVLOGtm.js">
+    <link rel="modulepreload" crossorigin href="./assets/roboto-DX9cWMDg.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dr8KvLAg.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="-20 -20 40 40" id="mark" aria-hidden="true"></svg
+        >Posterlab
+      </div>
+      <nav aria-label="Views">
+        <a href="#editor">Grid</a>
+        <a href="#alphabet">Alphabet</a>
+      </nav>
+      <div class="actions">
+        <button id="play" aria-label="Play animation">
+          <i data-lucide="play"></i><i data-lucide="pause"></i><span>Play</span>
+        </button>
+        <button id="export" class="solid" aria-label="Export PNG">
+          <i data-lucide="download"></i><span>Export PNG</span>
+        </button>
+      </div>
+    </header>
+    <main id="editor">
+      <aside id="fields">
+        <label for="title">Title</label>
+        <input id="title" type="text" name="Title" value="Viktor's patchlog" />
+        <label for="subtitle">Subtitle</label>
+        <textarea id="subtitle" name="Subtitle" rows="4">A working diary of modular synths, recordings, and experiments.</textarea>
+        <div class="settings">
+          <label for="largeLetters">Large letters</label>
+          <select id="largeLetters">
+            <option value="title">Full title</option>
+            <option value="initials">Initials</option>
+          </select>
+          <label for="subtitleAmount">Large subtitle <output for="subtitleAmount"></output></label>
+          <input id="subtitleAmount" type="range" value="0" />
+          <label for="textAmount">Small text <output for="textAmount"></output></label>
+          <input id="textAmount" type="range" value="100" />
+          <label for="initialLimit">Max initials <output for="initialLimit"></output></label>
+          <input id="initialLimit" type="range" min="1" max="8" value="3" />
+          <label for="typeface">Typeface</label>
+          <select id="typeface">
+            <option value="mixed">Mixed</option>
+            <option value="inter">Inter</option>
+            <option value="bodoni-moda">Bodoni Moda</option>
+            <option value="space-grotesk">Space Grotesk</option>
+            <option value="ibm-plex-mono">IBM Plex Mono</option>
+            <option value="san-francisco">San Francisco</option>
+            <option value="roboto">Roboto</option>
+            <option value="original">Posterlab original</option>
+          </select>
+          <label for="method">Deconstruction method</label>
+          <select id="method">
+            <option value="combined">Combined</option>
+            <option value="anatomical">Anatomical</option>
+            <option value="geometric">Geometric</option>
+            <option value="contour">Contour</option>
+          </select>
+          <label for="deconstruction">Deconstruction <output for="deconstruction"></output></label>
+          <input id="deconstruction" type="range" value="25" />
+          <label for="weight">Weight <output for="weight"></output></label>
+          <input id="weight" type="range" value="42" />
+          <label for="fill">Fill <output for="fill"></output></label>
+          <input id="fill" type="range" value="78" />
+          <label for="vertical">Vertical layouts <output for="vertical"></output></label>
+          <input id="vertical" type="range" value="55" />
+          <label for="corners">Corner radius <output for="corners"></output></label>
+          <input id="corners" type="range" value="0" />
+          <label for="palette">Palette</label>
+          <select id="palette">
+            <option value="multi">Multicolor</option>
+            <option value="single">Single hue</option>
+            <option value="custom">Custom gradient</option>
+          </select>
+          <div id="stops" hidden>
+            <label>Start <input type="color" id="start" value="#5639ee" /></label>
+            <label>End <input type="color" id="end" value="#ff8453" /></label>
+          </div>
+          <label for="hue">Hue shift <output for="hue"></output></label>
+          <input id="hue" type="range" value="0" max="360" />
+          <label for="angle">Gradient angle <output for="angle"></output></label>
+          <input id="angle" type="range" min="-1" max="360" value="45" />
+          <label for="strength">Gradient strength <output for="strength"></output></label>
+          <input id="strength" type="range" value="70" />
+        </div>
+      </aside>
+      <article>
+        <div id="stage">
+          <div id="grid" aria-label="Poster variations"></div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
