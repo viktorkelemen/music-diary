@@ -3,8 +3,8 @@ title: "Posterlab"
 date: 2026-12-26T15:23:00-05:00
 previewImage:
   href: /posterlab/
-  src: /moodboards/2026-12-26-posterlab/poster.png
-  caption: "Viktor’s patchlog set in four rows of cut and stretched teal letters"
+  src: /moodboards/2026-12-26-posterlab/grid.webp
+  caption: "Fifteen multicolor typographic posters spelling Viktor’s patchlog in a five-column grid"
 tags:
   - generative-art
   - visuals
