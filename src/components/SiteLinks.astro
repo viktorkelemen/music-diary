@@ -1,0 +1,12 @@
+---
+const currentPath = Astro.url.pathname;
+---
+<nav class="side-links" aria-label="Archive and links">
+  <slot />
+  <a href="/pulsar-lab/">Pulsar Lab ↗</a>
+  <a href="/spectral-chord-resynth/">Spectral Chord Resynth ↗</a>
+  <a href="/calendar" aria-current={currentPath.startsWith("/calendar") ? "page" : undefined}>Calendar</a>
+  <a href="/rss.xml">RSS ↗</a>
+  <a href="https://www.instagram.com/viktor.patchlog" target="_blank" rel="me noopener noreferrer">Instagram ↗</a>
+</nav>
+<p class="site-byline">By Viktor Kelemen<br />Patch / listen / repeat</p>

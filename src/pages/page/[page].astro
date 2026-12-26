@@ -1,7 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import EntryCard from "../../components/EntryCard.astro";
+import EntryGrid from "../../components/EntryGrid.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { JOURNAL_PAGE_SIZE } from "../../consts";
 
 interface Props {
   entries: CollectionEntry<"entries">[];
@@ -13,17 +14,16 @@ export async function getStaticPaths() {
   const entries = (await getCollection("entries")).filter((e) => !e.data.unlisted);
   entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-  const pageSize = 10;
-  const totalPages = Math.ceil(entries.length / pageSize);
+  const totalPages = Math.ceil(entries.length / JOURNAL_PAGE_SIZE);
 
   return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
     const currentPage = index + 2;
-    const start = (currentPage - 1) * pageSize;
+    const start = (currentPage - 1) * JOURNAL_PAGE_SIZE;
 
     return {
       params: { page: String(currentPage) },
       props: {
-        entries: entries.slice(start, start + pageSize),
+        entries: entries.slice(start, start + JOURNAL_PAGE_SIZE),
         currentPage,
         totalPages,
       },
@@ -35,13 +35,13 @@ const { entries, currentPage, totalPages } = Astro.props;
 const newerHref = currentPage === 2 ? "/" : `/page/${currentPage - 1}`;
 ---
 
-<Layout
+<Layout journal
   title={`Page ${currentPage} — Viktor's Modular Synth Diary`}
   description={`More entries from Viktor's modular synth diary — page ${currentPage} of ${totalPages}.`}
 >
-  <header class="feed-heading"><h1>Journal</h1><span>Page {currentPage} of {totalPages}</span></header>
+  <header class="feed-heading visually-hidden"><h1>Journal</h1><span>Page {currentPage} of {totalPages}</span></header>
 
-  {entries.map((entry) => <EntryCard entry={entry} />)}
+  <EntryGrid entries={entries} />
 
   <nav class="pagination" aria-label="Journal pages">
     <a href={newerHref} rel="prev">&larr; Newer entries</a>
@@ -52,37 +52,3 @@ const newerHref = currentPage === 2 ? "/" : `/page/${currentPage - 1}`;
     )}
   </nav>
 </Layout>
-
-<style>
-  .page-number {
-    margin: 0 0 2rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--fg);
-  }
-
-  .pagination a {
-    color: var(--accent);
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .pagination a:hover {
-    color: var(--accent-2);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-</style>

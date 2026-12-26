@@ -1,0 +1,90 @@
+@import "./journal-fonts.css";
+
+.site-shell.journal {
+  --plex: "Patchlog Instrument Sans", Arial, sans-serif;
+  --mono: "Patchlog IBM Plex Mono", monospace;
+  --display: var(--plex);
+  display: block;
+  max-width: 1840px;
+  padding: min(24px, 6.5vw) min(32px, 5vw) 32px;
+  font-family: var(--plex);
+}
+.journal .site-identity {
+  --name-size: clamp(24px, 1.25vw + 20px, 40px);
+  border: 0;
+  padding: 0;
+  margin-bottom: clamp(14px, 1.5vw, 26px);
+}
+.journal .wordmark {
+  width: fit-content;
+  display: flex;
+  align-items: flex-start;
+  gap: .35em;
+  min-height: 32px;
+  font: 600 var(--name-size)/1.12 var(--mono);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.journal .wordmark::before {
+  content: "";
+  width: .35em;
+  height: .35em;
+  margin-top: .385em;
+  flex-shrink: 0;
+  background: var(--muted);
+}
+.journal .site-bio {
+  margin: 6px 0 0 calc(var(--name-size) * .7);
+  font: 400 clamp(15px, .25vw + 13px, 18px)/1.45 var(--plex);
+  color: var(--muted);
+  text-wrap: balance;
+}
+.journal .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+.journal .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding: 24px 0 8px;
+  border: 0;
+  font: 14px/1.5 var(--plex);
+}
+.journal .site-footer .site-byline {
+  order: -1;
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.journal .side-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+}
+.journal .site-footer a { font: inherit; text-decoration: none }
+.journal .site-footer a:hover { text-decoration: underline }
+@media (max-width: 760px) {
+  .journal .site-footer { flex-direction: column; gap: 16px }
+}
+.journal .pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.journal .pagination a {
+  font: 500 14px/1.5 var(--plex);
+  text-decoration: underline 2px var(--muted);
+}
+.journal .pagination a:hover { text-decoration-color: currentColor }

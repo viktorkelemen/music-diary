@@ -4,6 +4,7 @@ export function toExcerpt(markdown: string, max = 155): string {
     .replace(/<[^>]+>/g, " ")
     .replace(/^#{1,6}\s+.+$/gm, " ")
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^[>#\-\s]+/gm, " ")

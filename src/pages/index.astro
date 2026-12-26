@@ -1,15 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import EntryCard from "../components/EntryCard.astro";
+import EntryGrid from "../components/EntryGrid.astro";
 import { getCollection } from "astro:content";
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_URL, AUTHOR } from "../consts";
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_URL, AUTHOR, JOURNAL_PAGE_SIZE } from "../consts";
 
 const entries = (await getCollection("entries")).filter((e) => !e.data.unlisted);
 entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-const pageSize = 10;
-const totalPages = Math.ceil(entries.length / pageSize);
-const pageEntries = entries.slice(0, pageSize);
+const totalPages = Math.ceil(entries.length / JOURNAL_PAGE_SIZE);
+const pageEntries = entries.slice(0, JOURNAL_PAGE_SIZE);
 
 const jsonLd = [
   {
@@ -30,12 +29,12 @@ const jsonLd = [
 ];
 ---
 
-<Layout title={`${SITE_TITLE} — ${SITE_TAGLINE}`} jsonLd={jsonLd}>
-  <header class="feed-heading"><h1>Journal</h1><span>Notes from the workbench</span></header>
+<Layout journal title={`${SITE_TITLE} — ${SITE_TAGLINE}`} jsonLd={jsonLd}>
+  <header class="feed-heading visually-hidden"><h1>Journal</h1><span>Notes from the workbench</span></header>
   {entries.length === 0 ? (
     <p class="empty">No entries yet. Add a markdown file to <code>src/content/entries/</code> to get started.</p>
   ) : (
-    pageEntries.map((entry, index) => <EntryCard entry={entry} lead={index === 0} />)
+    <EntryGrid entries={pageEntries} />
   )}
 
   {totalPages > 1 && (
@@ -57,29 +56,5 @@ const jsonLd = [
     padding: 0.15em 0.35em;
     border-radius: 3px;
     font-style: normal;
-  }
-
-  .pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--fg);
-  }
-
-  .pagination a {
-    color: var(--accent);
-    font-family: var(--mono);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .pagination a:hover {
-    color: var(--accent-2);
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
 </style>

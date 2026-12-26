@@ -1,9 +1,10 @@
 ---
 interface Props {
   url: string;
+  showLink?: boolean;
 }
 
-const { url } = Astro.props;
+const { url, showLink = true } = Astro.props;
 
 function getYouTubeId(url: string): string | null {
   const match = url.match(
@@ -53,7 +54,7 @@ if (isSCPage) {
       referrerpolicy="strict-origin-when-cross-origin"
     />
   </div>
-  <a class="video-fallback" href={url} target="_blank" rel="noopener">Watch on YouTube ↗</a>
+  {showLink && <a class="video-fallback" href={url} target="_blank" rel="noopener">Watch on YouTube ↗</a>}
   </div>
 )}
 

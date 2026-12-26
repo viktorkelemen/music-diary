@@ -1,11 +1,14 @@
 ---
+import SiteLinks from "../components/SiteLinks.astro";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import "../styles/studio.css";
+import "../styles/journal.css";
 interface Props {
+  journal?: boolean;
   title?: string; description?: string; image?: string; type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]; noindex?: boolean;
 }
-const { title = SITE_TITLE, description = SITE_DESCRIPTION, image = "/og-default.png", type = "website", jsonLd, noindex = false } = Astro.props;
+const { journal = false, title = SITE_TITLE, description = SITE_DESCRIPTION, image = "/og-default.png", type = "website", jsonLd, noindex = false } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonicalURL = new URL(currentPath, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -24,9 +27,19 @@ const navigation = [
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+    {journal ? (
+      <>
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/instrument-sans-latin-wght-normal.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-mono-latin-600-normal.woff2" />
+        <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-mono-latin-400-normal.woff2" />
+      </>
+    ) : (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+      </>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:site_name" content={SITE_TITLE} />
@@ -43,24 +56,27 @@ const navigation = [
   </head>
   <body class="studio">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="site-shell">
+    <div class:list={["site-shell", { journal }]}>
       <header class="site-identity">
-        <a href="/" class="wordmark" aria-label="Viktor’s Patchlog home">Viktor’s<br /> patchlog<span>.</span></a>
+        <a href="/" class="wordmark" aria-label="Viktor’s Patchlog home">Viktor’s{!journal && <br />} patchlog{!journal && <span>.</span>}</a>
         <p class="site-bio">A working diary of modular synths, recordings, and experiments.</p>
-        <nav class="site-nav" aria-label="Main navigation">
+        {!journal && <nav class="site-nav" aria-label="Main navigation">
           {navigation.map((item, i) => <a href={item.href} aria-current={item.active ? "page" : undefined}>{item.label}<span aria-hidden="true">0{i + 1}</span></a>)}
-        </nav>
-        <nav class="side-links" aria-label="Archive and links">
-          <a href="/pulsar-lab/">Pulsar Lab ↗</a>
-          <a href="/spectral-chord-resynth/">Spectral Chord Resynth ↗</a>
-          <a href="/calendar" aria-current={currentPath.startsWith("/calendar") ? "page" : undefined}>Calendar</a>
-          <a href="/rss.xml">RSS ↗</a>
-          <a href="https://www.instagram.com/viktor.patchlog" target="_blank" rel="me noopener noreferrer">Instagram ↗</a>
-        </nav>
-        <p class="site-byline">By Viktor Kelemen<br />Patch / listen / repeat</p>
+        </nav>}
+        {!journal && <SiteLinks />}
       </header>
       <main id="main-content"><slot /></main>
-      <footer class="site-footer"><span>Practice makes progress.</span><a href="/rss.xml">Follow via RSS ↗</a></footer>
+      <footer class="site-footer">
+        {journal ? (
+          <SiteLinks>
+            {navigation.filter(item => item.href !== "/").map(item => (
+              <a href={item.href} aria-current={item.active ? "page" : undefined}>{item.label}</a>
+            ))}
+          </SiteLinks>
+        ) : (
+          <><span>Practice makes progress.</span><a href="/rss.xml">Follow via RSS ↗</a></>
+        )}
+      </footer>
     </div>
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"519d337fe766426ebebd776aabcb9eb6"}'></script>
   </body>

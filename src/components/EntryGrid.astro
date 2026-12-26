@@ -1,0 +1,23 @@
+---
+import "../styles/entry-grid.css";
+import type { CollectionEntry } from "astro:content";
+import EntryCard from "./EntryCard.astro";
+
+interface Props {
+  entries: CollectionEntry<"entries">[];
+}
+const { entries } = Astro.props;
+---
+
+<div class="entry-grid">
+  {entries.map(entry => <EntryCard entry={entry} />)}
+</div>
+
+<script>
+  import { attachMotion } from "../lib/card-motion.js";
+  import { tintCards } from "../lib/card-tint.js";
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".entry-grid .entry-card"));
+  attachMotion(cards);
+  tintCards(cards);
+</script>
