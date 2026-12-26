@@ -159,6 +159,19 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
+.journal .entry-page > .video-grid.shorts-row {
+  width: min(100%, 1080px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+@media (max-width: 700px) {
+  .journal .entry-page > .video-grid.shorts-row {
+    grid-template-columns: repeat(3, min(80%, 300px));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .shorts-row .video-item { scroll-snap-align: start }
+}
 .journal .entry-page > .video-grid .sc-embed { margin: 0 }
 .journal .entry-page > .moodboard:has(.moodboard-link):not(:has(.moodboard-image)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
