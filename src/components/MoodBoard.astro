@@ -1,4 +1,7 @@
 ---
+import { readFile } from "node:fs/promises";
+import { imageMetadata } from "astro/assets/utils";
+
 interface ImageItem {
   type: "image";
   src: string;
@@ -30,16 +33,23 @@ function youtubeEmbedUrl(url: string): string {
 
 interface Props {
   items: MoodBoardItem[];
+  featured?: boolean;
+  lightbox?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, featured = false, lightbox = true } = Astro.props;
+const lead = featured && items[0]?.type === "image" ? items[0] : undefined;
+const size = lead?.src.startsWith("/")
+  ? await imageMetadata(await readFile("public" + lead.src), lead.src)
+  : undefined;
 ---
 
-<div class="moodboard">
+<div class:list={["moodboard", { featured }]} style={size ? { "--photo-ratio": size.width / size.height } : undefined}>
   {items.map((item) =>
     item.type === "image" ? (
       <figure class="moodboard-image" data-src={item.src} data-caption={item.caption || ""} tabindex="0" role="button" aria-label={`Open image${item.caption ? `: ${item.caption}` : ""}`}>
-        <img src={item.src} alt={item.caption || ""} loading="lazy" />
+        <img src={item.src} alt={item.caption || ""} loading={featured ? "eager" : "lazy"}
+          width={size?.width} height={size?.height} fetchpriority={featured ? "high" : undefined} />
         {item.caption && (
           item.url
             ? <figcaption><a href={item.url} target="_blank" rel="noopener noreferrer">{item.caption}</a></figcaption>
@@ -64,11 +74,11 @@ const { items } = Astro.props;
   )}
 </div>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+{lightbox && <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
   <button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
   <img class="lightbox-img" src="/og-default.png" alt="" />
   <p class="lightbox-caption"></p>
-</div>
+</div>}
 
 <style>
   .moodboard {
@@ -95,19 +105,19 @@ const { items } = Astro.props;
     transition: transform 0.15s, box-shadow 0.15s;
   }
 
-  .moodboard-image:hover {
+  .moodboard:not(.featured) .moodboard-image:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
 
-  .moodboard-image img {
+  .moodboard:not(.featured) .moodboard-image img {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
     display: block;
   }
 
-  .moodboard-image figcaption {
+  .moodboard:not(.featured) .moodboard-image figcaption {
     padding: 0.35rem 0.5rem;
     font-size: 0.75rem;
     color: var(--muted);
@@ -187,8 +197,8 @@ const { items } = Astro.props;
   }
 
   .lightbox-img {
-    max-width: min(90vw, 600px);
-    max-height: 75vh;
+    max-width: 90vw;
+    max-height: 86dvh;
     border-radius: 8px;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
   }
@@ -246,9 +256,11 @@ const { items } = Astro.props;
         lightbox.classList.add("active");
         lightbox.querySelector<HTMLButtonElement>(".lightbox-close")?.focus();
       };
-      fig.addEventListener("click", openLightbox);
+      fig.addEventListener("click", event => {
+        if (!(event.target as Element).closest("a")) openLightbox();
+      });
       fig.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (e.target === fig && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
           openLightbox();
         }

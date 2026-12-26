@@ -1,0 +1,192 @@
+/* Poster entry pages share the journal's masthead, type and footer. */
+.site-shell.journal:has(.entry-page) main {
+  --measure: 720px;
+  --poster-gap: min(48px, 7vw);
+  --media-limit: 650px;
+  max-width: 1520px;
+  margin: clamp(28px, 3.5vw, 58px) auto 0;
+}
+.journal .back-link {
+  font: 400 12px/1.6 var(--mono);
+  text-decoration: underline 2px var(--muted);
+  margin-bottom: 22px;
+}
+.journal main > .back-link:last-child {
+  display: block;
+  max-width: var(--measure);
+  margin: 30px auto 0;
+}
+.entry-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--poster-gap);
+}
+.entry-page > :not(.entry-poster, .lightbox) {
+  min-width: 0;
+  width: min(100%, var(--measure));
+  justify-self: center;
+}
+.entry-poster {
+  min-width: 0;
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+.entry-poster.with-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52%;
+  align-items: center;
+  gap: var(--poster-gap);
+  width: 100%;
+}
+.entry-poster header {
+  min-width: 0;
+  container-type: inline-size;
+}
+.entry-poster.with-media header { padding-left: min(2vw, 32px) }
+.journal .entry-poster time,
+.journal .related-entries span {
+  font: 400 12px/1.6 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.entry-poster h1 {
+  --fit-title: calc(170cqw / var(--longest-word));
+  font: 580 min(82px, 24cqw, var(--fit-title))/1.07 var(--display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 12px 0 18px;
+}
+.entry-poster .compound { display: inline-block; max-width: 100% }
+.entry-poster h1.long { font-size: min(64px, 14cqw, var(--fit-title)) }
+.journal .entry-poster .tag { font: 400 12px/1.6 var(--mono) }
+.journal .entry-page .entry-content {
+  margin: 0;
+  font: 400 20px/1.65 var(--plex);
+}
+.journal .entry-content .waveform-canvas { max-width: 100% }
+.journal .entry-content strong { font-weight: 620 }
+.journal .entry-content > :first-child { margin-top: 0 }
+.journal .entry-content:empty { display: none }
+.journal .entry-page > :is(.entry-contents, .moodboard, .audio-list) { margin: 0 }
+.journal .related-entries {
+  width: min(100%, var(--measure));
+  margin: clamp(38px, 6vw, 98px) auto 30px;
+  border: 0;
+  padding: 0;
+}
+.journal .related-entries h2 {
+  font: 580 25px/1.16 var(--display);
+  letter-spacing: -.032em;
+}
+.journal .related-entries a { font-weight: 500 }
+.journal .related-entries span { display: block; margin-bottom: 6px }
+
+/* The glow reaches behind the headline without affecting player hit targets. */
+.poster-media {
+  --source: #988f80;
+  --light: color-mix(in srgb, var(--source) 20%, var(--bg));
+  position: relative;
+  min-width: 0;
+}
+@supports (color: oklch(from red l c h)) {
+  .poster-media { --light: oklch(from var(--source) .91 min(c * .55, .07) h) }
+}
+.poster-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -42px max(-32px, -5vw) -32px calc(-100% * 48 / 52 - min(32px, 5vw));
+  opacity: .82;
+  background: linear-gradient(115deg, transparent 5%, var(--light) 67%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.journal .poster-media .moodboard { display: block; margin: 0 }
+.journal .poster-media .moodboard-image,
+.poster-media .preview-image {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+.journal .poster-media .moodboard-image {
+  cursor: zoom-in;
+  width: min(100%, var(--media-limit) * var(--photo-ratio, 2));
+}
+.journal .poster-media .moodboard-image img[width] { width: 100% }
+.journal .poster-media :is(.moodboard-image, .preview-image) img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--media-limit);
+  object-fit: contain;
+  margin: auto;
+}
+.journal .poster-media .moodboard-image figcaption,
+.journal .poster-media .video-fallback {
+  display: block;
+  padding: 0;
+  margin: 10px 0 0;
+  font: 400 13px/1.45 var(--plex);
+  color: var(--muted);
+}
+.journal .poster-media .video-fallback { width: fit-content }
+.journal .entry-page .video-item { width: 100%; margin-inline: auto }
+.journal .entry-page .video-item:has(.short) {
+  max-width: calc(var(--media-limit) * 9 / 16);
+}
+.journal .entry-page .video-item .video-embed {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+}
+.journal .entry-page .video-item .video-embed.short { aspect-ratio: 9 / 16 }
+.journal .entry-page > .video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.journal .entry-page > .video-grid .sc-embed { margin: 0 }
+.journal .entry-page > .moodboard:has(.moodboard-link):not(:has(.moodboard-image)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.journal .entry-page .moodboard-link {
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0 0;
+  min-height: 0;
+  align-items: flex-start;
+  font: 400 14px/1.45 var(--plex);
+  text-decoration: underline;
+}
+.entry-page .moodboard-link svg { display: none }
+
+@media (max-width: 719px) {
+  .site-shell.journal:has(.entry-page) main { margin-top: 22px }
+  .journal .entry-page { gap: 40px }
+  .entry-poster.with-media { grid-template-columns: minmax(0, 1fr); gap: 40px }
+  .entry-poster.with-media header { padding: 0 }
+  .entry-poster header { text-align: center }
+  .entry-poster .tags { justify-content: center }
+  .entry-poster h1 { font-size: min(82px, 15vw, var(--fit-title)) }
+  .entry-poster h1.long { font-size: min(60px, 10vw, var(--fit-title)) }
+  .poster-media::before {
+    inset: -44px max(-24px, -5vw) -30px;
+    background: radial-gradient(ellipse closest-side, var(--light), transparent 145%);
+  }
+}

@@ -27,7 +27,7 @@ const entries = defineCollection({
         ),
       ])
       .optional(),
-    previewImage: z.object({ src: z.string(), caption: z.string() }).optional(),
+    previewImage: z.object({ src: z.string(), caption: z.string(), href: z.string() }).optional(),
     moodboard: z
       .array(
         z.discriminatedUnion("type", [

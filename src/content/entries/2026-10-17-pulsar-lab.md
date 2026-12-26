@@ -2,6 +2,7 @@
 title: "Pulsar Lab — between rhythm and resonance"
 date: 2026-10-17T00:00:00-04:00
 previewImage:
+  href: /pulsar-lab/
   src: /moodboards/2026-10-17-pulsar-lab/pulsar-lab.png
   caption: "Pulsar Lab’s Soft vowel patch showing the waveform, spectrum and controls"
 tags:

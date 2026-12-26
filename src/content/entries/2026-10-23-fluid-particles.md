@@ -1,6 +1,10 @@
 ---
 title: "Fluid Particles"
 date: 2026-10-23T00:00:00-04:00
+previewImage:
+  href: /fluid-particles/
+  src: /moodboards/2026-10-23-fluid-particles/fluid-particles.jpg
+  caption: "Fluid Particles start screen: white silk-like particle strands swirling on a pale background"
 tags:
   - generative-art
   - visuals
@@ -9,8 +13,6 @@ tags:
 ---
 
 I built **[Fluid Particles, an audio-reactive visual experiment](/fluid-particles/)** to see how many ways the same short track can move light. Click once to start the audio; the number keys **1–5** switch between five modes, and every parameter is exposed as a slider.
-
-[![Fluid Particles start screen: white silk-like particle strands swirling on a pale background](/moodboards/2026-10-23-fluid-particles/fluid-particles.jpg)](/fluid-particles/)
 
 Everything listens to one analysis of the sound: five auto-gained frequency bands, overall loudness, soft onsets and the dominant pitch. The track is dark and tonal, with almost nothing above 6 kHz, so each band normalizes itself against its own recent peak. Without that, the highs would barely register.
 

@@ -26,7 +26,7 @@ function dominantColor(pixels) {
 
 // Reuse the loaded still. Only sample a YouTube thumbnail as its card approaches.
 async function sampleArtwork(card) {
-  const still = card.querySelector('.preview-image img');
+  const still = card.querySelector('.preview-image img, .moodboard-image img');
   const player = card.querySelector('.video-embed iframe');
   const id = player && new URL(player.src).pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
   if (!still && !id) return;
@@ -58,6 +58,6 @@ export function tintCards(cards) {
     }
   }, { rootMargin: '480px 0px' });
   for (const card of cards) {
-    if (card.querySelector('.preview-image, .video-embed')) observer.observe(card);
+    if (card.querySelector('.preview-image, .moodboard-image, .video-embed')) observer.observe(card);
   }
 }

@@ -1,6 +1,10 @@
 ---
 title: "Phase Field — a K-Accumulator study"
 date: 2026-12-03T22:30:00-05:00
+previewImage:
+  href: /phase-field/
+  src: /moodboards/2026-12-03-phase-field/phase-field.png
+  caption: "Phase Field in the light theme with the Centre patch selected, showing sine and cosine traces, synthesis controls, and the keyboard"
 tags:
   - synthesis
   - eurorack
@@ -9,8 +13,6 @@ tags:
 ---
 
 I built a browser instrument to explore how the Fancyyyyy K-Accumulator moves from a clean sine and cosine pair into feedback, folding, and pulses. Press **Start audio** in Centre and switch the scope to **XY**. You’ll see the two oscillator outputs draw a circle. [Play Phase Field](/phase-field/)
-
-[![Phase Field in the light theme with the Centre patch selected, showing sine and cosine traces, synthesis controls, and the keyboard](/moodboards/2026-12-03-phase-field/phase-field.png)](/phase-field/)
 
 From Centre, bring up **Depth** in FBPM to hear feedback phase modulation pull the sound away from the sine. Try **2OP** next and move **Harmonic** to hear how the second oscillator changes the sidebands. **Shift** blends adjacent harmonics, while **Stretch** changes their spacing. The **Morph** slider interpolates between eight positions, so you can hear the routing change as you move through them.
 

@@ -1,4 +1,5 @@
 ---
+import "../../styles/entry-poster.css";
 import Layout from "../../layouts/Layout.astro";
 import VideoEmbed from "../../components/VideoEmbed.astro";
 import AudioPlayer from "../../components/AudioPlayer.astro";
@@ -21,6 +22,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+// Bound the display size for long names and recording identifiers.
+const longestWord = Math.max(...data.title.split(/\s+/).map((word: string) => word.length));
 const related = data.unlisted ? [] : (await getCollection("entries"))
   .filter(other => !other.data.unlisted && other.id !== entry.id)
   .map(other => ({ entry: other, score: (other.data.tags ?? []).filter(tag => data.tags?.includes(tag)).length }))
@@ -30,7 +33,9 @@ const related = data.unlisted ? [] : (await getCollection("entries"))
 
 const description = toExcerpt(entry.body ?? "");
 
-const firstImage = data.moodboard?.find((m) => m.type === "image")?.src;
+const board = data.moodboard ?? [];
+const photo = board.find(item => item.type === "image");
+const firstImage = data.previewImage?.src ?? photo?.src;
 
 const canonicalURL = new URL(`/entry/${entry.id}`, Astro.site).href;
 const ogImageURL = new URL(firstImage ?? "/og-default.png", Astro.site).href;
@@ -67,9 +72,13 @@ const formattedTime = data.date.toLocaleTimeString("en-US", {
 const videoUrls = data.videoUrl
   ? Array.isArray(data.videoUrl) ? data.videoUrl : [data.videoUrl]
   : [];
-const hasMixedVideoAspectRatios =
-  videoUrls.some((url) => url.includes("/shorts/")) &&
-  videoUrls.some((url) => !url.includes("/shorts/"));
+// Use one lead visual, leaving the other players and gallery items in order.
+const leadIndex = videoUrls.findIndex(url => !url.includes("soundcloud.com"));
+const leadVideo = videoUrls[leadIndex];
+const leadPhoto = !leadVideo && !data.previewImage ? photo : undefined;
+const remainingBoard = board.filter(item => item !== leadPhoto);
+const remainingVideos = videoUrls.filter((_, index) => index !== leadIndex);
+const hasMedia = !!(leadVideo || leadPhoto || data.previewImage);
 
 const rawAudio = data.audioUrl
   ? Array.isArray(data.audioUrl) ? data.audioUrl : [data.audioUrl]
@@ -81,7 +90,7 @@ const fileItems = audioItems.filter((a) => !a.url.includes("soundcloud.com"));
 const useGallery = fileItems.length > 4;
 ---
 
-<Layout
+<Layout journal
   title={`${data.title} — Viktor's Modular Synth Diary`}
   description={description}
   image={firstImage}
@@ -91,23 +100,40 @@ const useGallery = fileItems.length > 4;
 >
   <a class="back-link" href="/">&larr; Journal</a>
   <article class="entry-page">
-    <header>
-      <time datetime={data.date.toISOString()}>{formattedDate} · {formattedTime}</time>
-      <h1>{data.title}</h1>
-      {data.tags && data.tags.length > 0 && (
-        <div class="tags">
-          {data.tags.map((tag) => (
-            data.unlisted
-              ? <span class="tag">#{tag}</span>
-              : <a href={`/tag/${tag}`} class="tag">#{tag}</a>
-          ))}
+    <div class:list={["entry-poster", { "with-media": hasMedia }]}>
+      <header>
+        <time datetime={data.date.toISOString()}>{formattedDate} · {formattedTime}</time>
+        <h1 class:list={{ long: data.title.length > 32 }} style={{ "--longest-word": longestWord }}>{data.title.split(/(\S+-\S+)/).map((part: string, i: number) =>
+          i % 2 ? <span class="compound">{part}</span> : part
+        )}</h1>
+        {data.tags && data.tags.length > 0 && (
+          <div class="tags">
+            {data.tags.map((tag) => (
+              data.unlisted
+                ? <span class="tag">#{tag}</span>
+                : <a href={`/tag/${tag}`} class="tag">#{tag}</a>
+            ))}
+          </div>
+        )}
+      </header>
+      {hasMedia && (
+        <div class="poster-media">
+          {leadVideo ? (
+            <VideoEmbed url={leadVideo} />
+          ) : leadPhoto ? (
+            <MoodBoard items={[leadPhoto]} featured />
+          ) : data.previewImage && (
+            <a class="preview-image" href={data.previewImage.href}>
+              <img src={data.previewImage.src} alt={data.previewImage.caption} fetchpriority="high" />
+            </a>
+          )}
         </div>
       )}
-    </header>
+    </div>
 
-    {videoUrls.length > 0 && (
-      <div class:list={["video-grid", { "single": videoUrls.length === 1, "mixed": hasMixedVideoAspectRatios }]}>
-        {videoUrls.map((url) => <VideoEmbed url={url} />)}
+    {remainingVideos.length > 0 && (
+      <div class="video-grid">
+        {remainingVideos.map(url => <VideoEmbed url={url} />)}
       </div>
     )}
 
@@ -123,8 +149,8 @@ const useGallery = fileItems.length > 4;
       </div>
     )}
 
-    {data.moodboard && data.moodboard.length > 0 && (
-      <MoodBoard items={data.moodboard} />
+    {remainingBoard.length > 0 && (
+      <MoodBoard items={remainingBoard} lightbox={!leadPhoto} />
     )}
 
     <div class="entry-content">
@@ -151,13 +177,13 @@ const useGallery = fileItems.length > 4;
   <a class="back-link" href="/">&larr; All entries</a>
 </Layout>
 
-<style>
-  header {
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--fg);
-  }
+<script>
+  import { tintCards } from "../../lib/card-tint.js";
+  const media = document.querySelector<HTMLElement>(".poster-media");
+  if (media) tintCards([media]);
+</script>
 
+<style>
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -193,35 +219,7 @@ const useGallery = fileItems.length > 4;
     line-height: 1.02;
   }
 
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-    margin: 1.5rem 0;
-  }
-
-  .video-grid.single {
-    grid-template-columns: 1fr;
-    max-width: 640px;
-  }
-
-  .video-grid.mixed {
-    grid-template-columns: 1fr;
-  }
-
-  .video-grid :global(.video-embed) {
-    margin: 0;
-  }
-
   @media (max-width: 600px) {
-    .video-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .video-grid.single {
-      max-width: 100%;
-    }
-
     h2 {
       font-size: 1.35rem;
     }
