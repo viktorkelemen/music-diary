@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="819" viewBox="0 0 630 819" role="img" aria-labelledby="title summary">
+  <title id="title">Bloom Lab v0.3 for Librae Legio</title>
+  <desc id="summary">Color selects voicing and chord. Tilt assigns Ceiling to bloom rate, brightness or stereo rate. Cut assigns Room to bloom amount, stereo width or pitch. FSU steps through voicings. The right two audio jacks are the stereo outputs.</desc>
+  <style>
+    .key { font: 23px Helvetica, Arial, sans-serif; fill: #30363c }
+    .head { font-weight: 700; font-size: 28px; fill: #171e22 }
+    .code { font: 18px Menlo, Consolas, monospace; letter-spacing: 0.8px; fill: #4e575c }
+    .tilt { fill: #006473 }
+    .cut { fill: #7c367a }
+    .rule { stroke: currentColor; stroke-width: 1.5; fill: none }
+  </style>
+  <rect width="630" height="819" fill="#fafaf8"/>
+  <!-- Viktor’s Bloom Lab v0.3 overlay from bloom-lab-legio/docs/bloom-lab-legio-panel.svg.
+       The 30 × 128.5 mm panel uses Noise Engineering's Legio template. -->
+<svg preserveAspectRatio="xMinYMin meet" viewBox="0 0 85.039370078740 364.251968503937" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink" x="24" y="24" width="180" height="771">
+	<title>Bloom Lab Legio - 30 x 128.5 mm paper overlay</title>
+	<desc>Original Legio control centers with enlarged paper clearance openings.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="85.03937007874016" height="364.25196850393706"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-364)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="85.03937007874016" height="364.25196850393706" style="stroke: rgb(8%,8%,8%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<circle cx="21.938819680629923" cy="8.500677165354345" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 20.238032,8.500677 L 23.639607,8.500677 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 21.93882,10.201465 L 21.93882,6.79989 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="65.13881968062992" cy="8.500677165354345" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 63.438032,8.500677 L 66.839607,8.500677 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 65.13882,10.201465 L 65.13882,6.79989 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="14.630314582163878" cy="46.22598392756881" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 12.929527,46.225984 L 16.331102,46.225984 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 14.630315,47.926771 L 14.630315,44.525197 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="70.43031712329308" cy="46.22598392756881" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 68.72953,46.225984 L 72.131105,46.225984 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 70.430317,47.926771 L 70.430317,44.525197 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="14.630314582163878" cy="85.82598468450115" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 12.929527,85.825985 L 16.331102,85.825985 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 14.630315,87.526772 L 14.630315,84.125197 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="70.43031712329308" cy="85.82598468450115" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 68.72953,85.825985 L 72.131105,85.825985 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 70.430317,87.526772 L 70.430317,84.125197 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="43.88031431183112" cy="108.14598624161849" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 42.179527,108.145986 L 45.581102,108.145986 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 43.880314,109.846774 L 43.880314,106.445199 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="14.630314582163878" cy="129.0259894423598" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 12.929527,129.025989 L 16.331102,129.025989 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 14.630315,130.726777 L 14.630315,127.325202 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="70.43031712329308" cy="129.0259894423598" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 68.72953,129.025989 L 72.131105,129.025989 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 70.430317,130.726777 L 70.430317,127.325202 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="43.88031431183112" cy="149.1859880582553" r="12.472440944881892" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 42.179527,149.185988 L 45.581102,149.185988 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 43.880314,150.886775 L 43.880314,147.485201 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="11.480314798430195" cy="179.42598598209906" r="8.503937007874017" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 9.779527,179.425986 L 13.181102,179.425986 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 11.480315,181.126773 L 11.480315,177.725199 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="76.28031517689611" cy="179.42598598209906" r="8.503937007874017" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 74.579528,179.425986 L 77.981103,179.425986 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 76.280315,181.126773 L 76.280315,177.725199 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="43.88031431183112" cy="201.02598295437065" r="21.25984251968504" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 42.179527,201.025983 L 45.581102,201.025983 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 43.880314,202.72677 L 43.880314,199.325196 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="43.88031431183112" cy="258.62599290262057" r="21.25984251968504" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 42.179527,258.625993 L 45.581102,258.625993 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 43.880314,260.32678 L 43.880314,256.925206 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="43.88031431183112" cy="309.9259816567739" r="21.25984251968504" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 42.179527,309.925982 L 45.581102,309.925982 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 43.880314,311.626769 L 43.880314,308.225194 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="11.480314798430195" cy="323.42599463274996" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 9.779527,323.425995 L 13.181102,323.425995 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 11.480315,325.126782 L 11.480315,321.725207 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="76.28031517689611" cy="323.42599463274996" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 74.579528,323.425995 L 77.981103,323.425995 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 76.280315,325.126782 L 76.280315,321.725207 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="21.938819680629923" cy="355.74406299212603" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 20.238032,355.744063 L 23.639607,355.744063 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 21.93882,357.44485 L 21.93882,354.043276 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<circle cx="65.13881968062992" cy="355.74406299212603" r="5.10236220472441" style="stroke: rgb(46%,46%,46%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd; stroke-dasharray: 1.2, 1;"/>
+			<path d="M 63.438032,355.744063 L 66.839607,355.744063 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<path d="M 65.13882,357.44485 L 65.13882,354.043276 Z" style="stroke: rgb(66%,66%,66%); stroke-linecap: butt; stroke-width: 0.25;"/>
+			<text x="16.180435039370085" y="342.4251968503937" style="font-family: Helvetica-Bold; font-size: 8.7px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,684) scale(1,-1)">BLOOM LAB</text>
+			<text x="16.504564960629924" y="332.7874015748032" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,665) scale(1,-1)">VOICING / HOLD: CHORD</text>
+			<text x="31.712314960629925" y="282.8976377952756" style="font-family: Helvetica-Bold; font-size: 6.0px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,565) scale(1,-1)">CEILING</text>
+			<text x="34.547314960629926" y="227.90551181102367" style="font-family: Helvetica-Bold; font-size: 6.0px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,455) scale(1,-1)">ROOM</text>
+			<text x="1.7310649606299222" y="220.25196850393704" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,440) scale(1,-1)">BL RATE</text>
+			<text x="66.17668110236222" y="220.25196850393704" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,440) scale(1,-1)">BLOOM</text>
+			<text x="2.856064960629922" y="210.61417322834646" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,421) scale(1,-1)">BRIGHT</text>
+			<text x="67.17793110236222" y="210.61417322834646" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,421) scale(1,-1)">WIDTH</text>
+			<text x="1.8548149606299216" y="200.97637795275594" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,401) scale(1,-1)">ST RATE</text>
+			<text x="67.80118110236222" y="200.97637795275594" style="font-family: Helvetica-Bold; font-size: 4.5px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,401) scale(1,-1)">PITCH</text>
+			<path d="M 11.480315,196.724409 L 11.480315,190.204724 Z" style="stroke: rgb(0%,39%,45%); stroke-linecap: butt; stroke-width: 0.35;"/>
+			<path d="M 76.280315,196.724409 L 76.280315,190.204724 Z" style="stroke: rgb(49%,21%,48%); stroke-linecap: butt; stroke-width: 0.35;"/>
+			<text x="6.6250149606299225" y="164.12598425196853" style="font-family: Helvetica-Bold; font-size: 4.6px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,328) scale(1,-1)">TILT</text>
+			<text x="69.82468110236222" y="164.12598425196853" style="font-family: Helvetica-Bold; font-size: 4.6px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,328) scale(1,-1)">CUT</text>
+			<text x="32.912014960629925" y="165.25984251968504" style="font-family: Helvetica; font-size: 4.2px;fill: rgb(46%,46%,46%); stroke:none;" transform="translate(0,330) scale(1,-1)">FSU: NEXT</text>
+			<text x="4.767014960629924" y="145.4173228346457" style="font-family: Helvetica-Bold; font-size: 5.3px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,290) scale(1,-1)">BLOOM</text>
+			<text x="62.18616496062993" y="145.4173228346457" style="font-family: Helvetica-Bold; font-size: 5.3px;fill: rgb(49%,21%,48%); stroke:none;" transform="translate(0,290) scale(1,-1)">ROOM</text>
+			<text x="33.740314960629924" y="124.44094488188979" style="font-family: Helvetica-Bold; font-size: 5.0px;fill: rgb(0%,39%,45%); stroke:none;" transform="translate(0,248) scale(1,-1)">CEILING</text>
+			<text x="4.533314960629925" y="101.1968503937008" style="font-family: Helvetica; font-size: 4.6px;fill: rgb(46%,46%,46%); stroke:none;" transform="translate(0,202) scale(1,-1)">IN L: OFF</text>
+			<text x="62.480314960629926" y="101.1968503937008" style="font-family: Helvetica-Bold; font-size: 5.3px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,202) scale(1,-1)">OUT L</text>
+			<text x="4.151514960629923" y="61.51181102362206" style="font-family: Helvetica; font-size: 4.6px;fill: rgb(46%,46%,46%); stroke:none;" transform="translate(0,123) scale(1,-1)">IN R: OFF</text>
+			<text x="62.18616496062993" y="61.51181102362206" style="font-family: Helvetica-Bold; font-size: 5.3px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,123) scale(1,-1)">OUT R</text>
+			<text x="14.537885039370082" y="24.09448818897638" style="font-family: Helvetica-Bold; font-size: 4.6px;fill: rgb(8%,8%,8%); stroke:none;" transform="translate(0,48) scale(1,-1)">CLICK: BLOOM MAN / CV</text>
+		</g>
+	</g>
+</svg>
+  <!-- Controls shown in place at the overlay's centers. -->
+  <defs>
+    <linearGradient id="rim" x2="0.6" y2="1">
+      <stop stop-color="#fdfdfe"/><stop offset=".48" stop-color="#abb2b5"/>
+      <stop offset=".68" stop-color="#e1e5e6"/><stop offset="1" stop-color="#898f92"/>
+    </linearGradient>
+    <linearGradient id="cap" x2="0.25" y2="1">
+      <stop stop-color="#43494e"/><stop offset="1" stop-color="#1b1e23"/>
+    </linearGradient>
+    <g id="dial">
+      <circle cy="3" r="40" fill="#191a1e" opacity=".14"/>
+      <circle r="40" fill="#202326" stroke="#0c0d10" stroke-width="2"/>
+      <circle r="37" fill="none" stroke="#64696b" stroke-width="3" stroke-dasharray="1 3.15"/>
+      <circle r="33" fill="url(#cap)" stroke="#555a5f" stroke-width="1.5"/>
+      <circle r="28" fill="none" stroke="#161b1f" stroke-width="1.5"/>
+    </g>
+    <g id="jack">
+      <path d="M-22 0l11-19h22l11 19-11 19h-22Z" fill="url(#rim)" stroke="#646b70" stroke-width="1.4"/>
+      <circle r="16" fill="#42464b" stroke="#fafafa" stroke-width="2"/>
+      <circle r="12.5" fill="url(#rim)"/>
+      <circle r="9.5" fill="#131619"/>
+    </g>
+    <g id="toggle">
+      <circle r="14" fill="url(#rim)" stroke="#54595d" stroke-width="1.3"/>
+      <circle r="10" fill="#30343a"/>
+    </g>
+    <g id="screw">
+      <circle r="9" fill="url(#rim)" stroke="#878d91"/>
+      <path d="M-4-4l8 8m-8 0 8-8" stroke="#50575a" stroke-width="2"/>
+    </g>
+  </defs>
+  <use href="#screw" x="70.4" y="41.5"/><use href="#screw" x="161.9" y="41.5"/>
+  <use href="#screw" x="70.4" y="776.5"/><use href="#screw" x="161.9" y="776.5"/>
+  <circle class="tilt" cx="48.3" cy="110" r="7.5"/>
+  <circle class="cut" cx="185.5" cy="110" r="7.5"/>
+  <use href="#dial" x="117" y="138.5"/>
+  <use href="#dial" x="117" y="247.1"/>
+  <use href="#dial" x="117" y="369"/>
+  <path d="M117 211v22M127 359l16-16" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <use href="#toggle" x="48.3" y="415"/>
+  <use href="#toggle" x="185.5" y="415"/>
+  <path d="M185.5 415v-17" stroke="#626a70" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="48.3" cy="415" r="7" fill="url(#rim)"/>
+  <circle cx="185.5" cy="398" r="7" fill="url(#rim)" stroke="#61686b"/>
+  <use href="#jack" x="117" y="479"/>
+  <use href="#jack" x="55" y="521.5"/><use href="#jack" x="173" y="521.5"/>
+  <use href="#jack" x="117" y="565.5"/>
+  <use href="#jack" x="55" y="613"/><use href="#jack" x="173" y="613"/>
+  <use href="#jack" x="55" y="696.5"/><use href="#jack" x="173" y="696.5"/>
+  <g class="key" transform="translate(266 0)">
+    <text class="code" y="48">LIBRAE LEGIO · BLOOM LAB v0.3</text>
+    <path d="M0 66H336" stroke="#a5aaa8"/>
+    <g transform="translate(0 105)">
+      <path class="rule" d="M-96 34H-19" color="#687075"/>
+      <circle cx="-19" cy="34" r="4" fill="#30363c"/>
+      <text class="head">Color</text>
+      <text y="32">Turn to select a voicing.</text>
+      <text y="60">Hold and turn for chords.</text>
+      <text y="88">Click to toggle Bloom CV.</text>
+    </g>
+    <g transform="translate(0 249)">
+      <path class="rule" d="M-96 -2H-19" color="#006473"/>
+      <circle class="tilt" cx="-19" cy="-2" r="4"/>
+      <text class="head tilt">Ceiling + Tilt</text>
+      <text y="35">↑  Bloom rate</text>
+      <text y="63">–  Brightness</text>
+      <text y="91">↓  Stereo rate</text>
+    </g>
+    <g transform="translate(0 393)">
+      <path class="rule" d="M-105 -16H-68L-55 -8H-19" color="#7c367a"/>
+      <circle class="cut" cx="-19" cy="-8" r="4"/>
+      <text class="head cut">Room + Cut</text>
+      <text y="35">↑  Bloom amount or CV gain</text>
+      <text y="63">–  Stereo width</text>
+      <text y="91">↓  Root pitch</text>
+    </g>
+    <g transform="translate(0 543)">
+      <path class="rule" d="M-115 -72H-63L-35 -9H-19" color="#687075"/>
+      <circle cx="-19" cy="-9" r="4" fill="#30363c"/>
+      <text class="head">Gate + CV</text>
+      <text y="35">FSU steps to the next voicing.</text>
+      <text y="63">Color CV controls Bloom.</text>
+      <text y="91">Ceiling and Room CV follow</text>
+      <text y="119">their knob assignments.</text>
+    </g>
+    <g transform="translate(0 718)">
+      <path class="rule" d="M-67 -105H-47V-21H-67M-47 -21H-19" color="#687075"/>
+      <circle cx="-19" cy="-21" r="4" fill="#30363c"/>
+      <text class="head">Stereo output</text>
+      <text y="34">Left on top, right below.</text>
+      <text y="62">Audio inputs are unused.</text>
+    </g>
+  </g>
+</svg>

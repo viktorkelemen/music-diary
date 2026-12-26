@@ -1,6 +1,10 @@
 ---
 title: "Legio Bloom Lab"
 date: 2026-10-03T00:00:00Z
+moodboard:
+  - type: image
+    src: /diagrams/bloom-lab-legio.svg
+    caption: "My Bloom Lab v0.3 panel layout for the Librae Legio."
 tags:
   - eurorack
   - legio
