@@ -21,6 +21,12 @@ function getYouTubeStart(url: string): number | null {
 
 const youtubeId = getYouTubeId(url);
 const youtubeStart = getYouTubeStart(url);
+// An optional local still keeps the preview independent of YouTube's player.
+const posters = import.meta.glob<string>("../assets/youtube/*.jpg", {
+  eager: true, query: "?url", import: "default",
+});
+const poster = youtubeId && posters[`../assets/youtube/${youtubeId}.jpg`];
+const embedUrl = `https://www.youtube-nocookie.com/embed/${youtubeId}?playsinline=1${youtubeStart ? `&start=${youtubeStart}` : ""}`;
 const isShort = url.includes("/shorts/");
 const isSCWidget = url.includes("w.soundcloud.com/player");
 const isSCPage = !isSCWidget && url.includes("soundcloud.com");
@@ -44,17 +50,29 @@ if (isSCPage) {
 
 {youtubeId && (
   <div class="video-item">
-  <div class:list={["video-embed", { short: isShort }]}>
-    <iframe
-      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?playsinline=1${youtubeStart ? `&start=${youtubeStart}` : ""}`}
-      title="YouTube video"
-      loading="lazy"
-      allow="encrypted-media; picture-in-picture; fullscreen"
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin"
-    />
-  </div>
-  {showLink && <a class="video-fallback" href={url} target="_blank" rel="noopener">Watch on YouTube ↗</a>}
+    <div class:list={["video-embed", { short: isShort }]}>
+      {poster ? (
+        <>
+          <a class="video-poster" href={url} aria-label="Play YouTube video">
+            <img src={poster} alt="" loading="lazy" />
+            <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="29" fill="#111" fill-opacity=".78" stroke="white" stroke-opacity=".6" />
+              <path fill="white" d="M24 18 43 30 24 42Z" />
+            </svg>
+          </a>
+          <template>
+            <iframe src={embedUrl + "&autoplay=1"} title="YouTube video"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin" />
+          </template>
+        </>
+      ) : (
+        <iframe src={embedUrl} title="YouTube video" loading="lazy"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen referrerpolicy="strict-origin-when-cross-origin" />
+      )}
+    </div>
+    {showLink && <a class="video-fallback" href={url} target="_blank" rel="noopener">Watch on YouTube ↗</a>}
   </div>
 )}
 
@@ -75,6 +93,21 @@ if (isSCPage) {
   <div class="sc-embed" set:html={scEmbedHtml} />
 )}
 
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".video-poster")) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const template = link.nextElementSibling;
+      if (!(template instanceof HTMLTemplateElement)) return;
+      const player = template.content.querySelector("iframe");
+      if (!player) return;
+      event.preventDefault();
+      link.replaceWith(player);
+      player.focus();
+    });
+  }
+</script>
+
 <style>
   .video-embed {
     position: relative;
@@ -92,7 +125,9 @@ if (isSCPage) {
     aspect-ratio: 9 / 16;
   }
 
-  .video-embed iframe {
+  .video-embed iframe,
+  .video-poster,
+  .video-poster img {
     position: absolute;
     top: 0;
     left: 0;
@@ -100,6 +135,14 @@ if (isSCPage) {
     height: 100%;
     border: 0;
   }
+
+  .video-poster {
+    display: grid;
+    place-items: center;
+  }
+  .video-poster img { object-fit: cover }
+  .video-poster svg { position: relative }
+  .video-poster:focus-visible svg { outline: 3px solid white; border-radius: 50% }
 
   .sc-embed {
     margin: 1.5rem 0;

@@ -26,7 +26,7 @@ function dominantColor(pixels) {
 
 // Reuse the loaded still. Only sample a YouTube thumbnail as its card approaches.
 async function sampleArtwork(card) {
-  const still = card.querySelector('.preview-image img, .moodboard-image img');
+  const still = card.querySelector('.preview-image img, .moodboard-image img, .video-poster img');
   const player = card.querySelector('.video-embed iframe');
   const id = player && new URL(player.src).pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
   if (!still && !id) return;
