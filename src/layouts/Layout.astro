@@ -59,7 +59,7 @@ const navigation = [
     <div class:list={["site-shell", { journal }]}>
       <header class="site-identity">
         <a href="/" class="wordmark" aria-label="Viktor’s Patchlog home">Viktor’s{!journal && <br />} patchlog{!journal && <span>.</span>}</a>
-        <p class="site-bio">A working diary of modular synths, recordings, and experiments.</p>
+        <p class="site-bio">A working diary of modular synths, recordings, and visual experiments.</p>
         {!journal && <nav class="site-nav" aria-label="Main navigation">
           {navigation.map((item, i) => <a href={item.href} aria-current={item.active ? "page" : undefined}>{item.label}<span aria-hidden="true">0{i + 1}</span></a>)}
         </nav>}
