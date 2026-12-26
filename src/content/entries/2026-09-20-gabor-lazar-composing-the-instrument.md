@@ -7,6 +7,11 @@ tags:
   - sound
   - interfaces
   - systems
+moodboard:
+  - type: image
+    src: /artists/covers/gabor-lazar-boundary-object.jpg
+    caption: "Gábor Lázár — Boundary Object (2022). Sleeve design by Gergő Kovács."
+    url: https://gaborlazar.bandcamp.com/album/boundary-object
 ---
 
 Gábor Lázár has been working in Max/MSP for around fifteen years, and in recent years it has become his entire studio. His approach to composition centers on "compositional interfaces" — systems he builds where sound emerges from the interactions within them rather than being engineered through traditional synthesis approaches.

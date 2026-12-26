@@ -70,7 +70,7 @@
   height: var(--frame-height);
   object-fit: cover;
 }
-.entry-grid .preview-image img[src^="/diagrams/"] { object-fit: contain }
+.entry-grid .preview-image img:is([src^="/diagrams/"], [src^="/artists/covers/"]) { object-fit: contain }
 .entry-grid .card-videos :is(.video-embed, .video-embed.short, .sc-embed) {
   width: 100%;
   max-width: none;

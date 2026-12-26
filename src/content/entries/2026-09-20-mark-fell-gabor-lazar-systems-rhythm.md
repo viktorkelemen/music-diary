@@ -8,6 +8,11 @@ tags:
   - systems
   - interfaces
   - algorithmic
+moodboard:
+  - type: image
+    src: /artists/covers/mark-fell-gabor-lazar-neurobiology.jpg
+    caption: "Mark Fell & Gábor Lázár — The Neurobiology of Moral Decision Making (2015)"
+    url: https://gaborlazar.bandcamp.com/album/mark-fell-and-ga-bor-la-za-r-the-neurobiology-of-moral-decision-making
 ---
 
 Following the [Gábor Lázár research](/entry/2026-09-20-gabor-lazar-composing-the-instrument), I wanted to understand how his approach relates to Mark Fell. There is a lot of overlap: Max/MSP, algorithmic systems, unusual rhythmic structures, limited toolsets, and an interest in process rather than conventional arrangement.
