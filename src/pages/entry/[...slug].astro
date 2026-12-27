@@ -78,7 +78,7 @@ const leadVideo = videoUrls[leadIndex];
 const leadPhoto = !leadVideo && !data.previewImage ? photo : undefined;
 const remainingBoard = board.filter(item => item !== leadPhoto);
 const remainingVideos = videoUrls.filter((_, index) => index !== leadIndex);
-const threeShorts = !!data.previewImage && remainingVideos.length === 3 && remainingVideos.every(url => url.includes("youtube.com/shorts/"));
+const threeShorts = remainingVideos.length === 3 && remainingVideos.every(url => url.includes("youtube.com/shorts/"));
 const hasMedia = !!(leadVideo || leadPhoto || data.previewImage);
 
 const rawAudio = data.audioUrl
