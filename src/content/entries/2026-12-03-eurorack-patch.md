@@ -1,5 +1,5 @@
 ---
-title: "Woodshedding"
+title: "Woodshedding #1"
 date: 2026-12-03T19:36:00Z
 tags:
   - eurorack
