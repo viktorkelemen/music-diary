@@ -5,11 +5,12 @@ import EntryCard from "./EntryCard.astro";
 
 interface Props {
   entries: CollectionEntry<"entries">[];
+  compact?: boolean;
 }
-const { entries } = Astro.props;
+const { entries, compact } = Astro.props;
 ---
 
-<div class="entry-grid">
+<div class:list={["entry-grid", { compact }]}>
   {entries.map(entry => <EntryCard entry={entry} />)}
 </div>
 

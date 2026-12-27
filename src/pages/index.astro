@@ -34,7 +34,7 @@ const jsonLd = [
   {entries.length === 0 ? (
     <p class="empty">No entries yet. Add a markdown file to <code>src/content/entries/</code> to get started.</p>
   ) : (
-    <EntryGrid entries={pageEntries} />
+    <EntryGrid entries={pageEntries} compact />
   )}
 
   {totalPages > 1 && (
