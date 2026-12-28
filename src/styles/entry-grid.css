@@ -21,6 +21,7 @@
   --frame-height: clamp(300px, 36svh, 360px);
   --excerpt-lines: 3;
   --text-only-lines: 16;
+  --heading-row: auto;
 }
 .compact .entry-card { padding: 12px 0 20px }
 .compact .entry-summary { container-type: inline-size }
@@ -131,7 +132,7 @@
   @media (min-width: 641px) {
     .entry-grid {
       --copy-height: calc(var(--excerpt-lines) * 1.56 * 16px);
-      grid-auto-rows: 1fr var(--frame-height) calc(var(--copy-height) + var(--media-gap)) auto;
+      grid-auto-rows: var(--heading-row, 1fr) var(--frame-height) calc(var(--copy-height) + var(--media-gap)) auto;
     }
     .entry-card {
       display: grid;

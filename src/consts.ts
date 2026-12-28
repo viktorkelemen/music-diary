@@ -6,4 +6,4 @@ export const SITE_URL = "https://viktorpatchlog.com";
 export const AUTHOR = "Viktor Kelemen";
 
 // Complete rows at two, three and four columns.
-export const JOURNAL_PAGE_SIZE = 12;
+export const JOURNAL_PAGE_SIZE = 24;
