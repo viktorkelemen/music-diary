@@ -20,7 +20,7 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   integrations: [
     sitemap({
-      filter: (page) => !unlistedSlugs.some((slug) => page.includes(`/entry/${slug}`)),
+      filter: (page) => !unlistedSlugs.some((slug) => page.includes(`/entry/${slug}`) || page.includes(`/practice/${slug}`)),
     }),
   ],
   server: { host: '0.0.0.0' },

@@ -12,8 +12,10 @@ const { journal = false, title = SITE_TITLE, description = SITE_DESCRIPTION, ima
 const currentPath = Astro.url.pathname;
 const canonicalURL = new URL(currentPath, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const journalIndex = currentPath === "/" || currentPath.startsWith("/page/");
 const navigation = [
-  { href: "/", label: "Journal", active: currentPath === "/" || currentPath.startsWith("/page/") },
+  { href: "/", label: "Journal", active: journalIndex },
+  { href: "/practice", label: "Practice", active: currentPath.startsWith("/practice") },
   { href: "/recordings", label: "Recordings", active: currentPath.startsWith("/recordings") },
   { href: "/experiments", label: "Experiments", active: currentPath.startsWith("/experiments") },
 ];
@@ -60,6 +62,7 @@ const navigation = [
       <header class="site-identity">
         <a href="/" class="wordmark" aria-label="Viktor’s Patchlog home">Viktor’s{!journal && <br />} patchlog{!journal && <span>.</span>}</a>
         <p class="site-bio">A working diary of modular synths, recordings, and visual experiments.</p>
+        {journal && journalIndex && <a class="practice-link" href="/practice">Practice &rarr;</a>}
         {!journal && <nav class="site-nav" aria-label="Main navigation">
           {navigation.map((item, i) => <a href={item.href} aria-current={item.active ? "page" : undefined}>{item.label}<span aria-hidden="true">0{i + 1}</span></a>)}
         </nav>}
@@ -81,3 +84,16 @@ const navigation = [
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"519d337fe766426ebebd776aabcb9eb6"}'></script>
   </body>
 </html>
+
+<style>
+  .practice-link {
+    display: inline-block;
+    margin: 8px 0 0 calc(var(--name-size) * .7);
+    font: 500 15px/1.45 var(--plex);
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 420px) {
+    .site-nav { flex-wrap: wrap; }
+    .site-nav a { flex-basis: 50%; }
+  }
+</style>

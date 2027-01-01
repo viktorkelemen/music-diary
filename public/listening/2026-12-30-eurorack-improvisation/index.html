@@ -174,7 +174,7 @@ footer a{white-space:nowrap}
 </defs></svg>
 <div class="wrap">
 <header>
-<a class="brand" style="text-decoration:none" href="/entry/2026-12-30-eurorack-improvisation">← Patchlog entry</a>
+<a class="brand" style="text-decoration:none" href="/practice/2026-12-30-eurorack-improvisation">← Practice entry</a>
 <nav aria-label="Sections"><a href="#listen">Excerpts</a><a href="#compare">A/B test</a><a href="#practice">Rehearsal</a><a href="#files">WAV files <svg class="icon"><use href="#down"/></svg></a></nav>
 </header>
 <div class="hero">
@@ -441,6 +441,7 @@ $('blind').onclick=()=>{
  $('blind').textContent=hidden?'Show notes and ratings':'Hide notes and ratings';
  $('blind').setAttribute('aria-pressed',hidden);
 }
-choose(5)
+const requested=new URLSearchParams(location.search).get('clip');
+choose(/^(?:[1-7]|x[567]|reel)$/.test(requested||'') ? requested : 5)
 </script>
 </body></html>

@@ -5,6 +5,10 @@ tags:
   - eurorack
   - practice
   - improvisation
+listeningGuide:
+  focus: "In take 3 at 16:05, a pitched pattern runs under the percussion. Can I still follow it when the bass drops away?"
+  takes: 4
+  duration: "44:46"
 audioUrl:
   - url: "https://pub-d1e4591f14c94d2f84a21fed1d9f0d79.r2.dev/2026-12-30-eurorack-improvisation/Listening-comparisons.wav"
     label: "Seven excerpts at matched loudness · 2:18"
@@ -59,6 +63,6 @@ I recorded four improvisations on the Eurorack. Listening back, I found it easie
 
 In the second take, compare 7:20 with 8:10. Both passages have about the same proportion of energy in the bass. At 7:20 I can hear the gaps between the hits. At 8:10 the pulses are still regular, but I hear them as one continuous sound.
 
-The part I want to work on starts at 16:05 in take 3. A little pitched pattern carries on under the percussion. When the bass drops away, I can still hear it.
+The part I want to work on starts at [16:05 in take 3](/listening/2026-12-30-eurorack-improvisation/?clip=5#listen). A little pitched pattern carries on under the percussion. When the bass drops away, I can still hear it.
 
 I used ChatGPT to measure the recordings and review the excerpts from a musician’s and a listener’s perspective. The notes include a 15-minute practice plan. The WAVs below keep the recorded levels, except for the comparison reel.

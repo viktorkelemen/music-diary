@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { entryPath } from "../lib/entry-kind";
 import { getCollection } from "astro:content";
 
 const entries = (await getCollection("entries")).filter((e) => !e.data.unlisted);
@@ -13,7 +14,7 @@ for (const entry of entries) {
   }
   entryMap[dateStr].push({
     title: entry.data.title,
-    href: `/entry/${entry.id}`,
+    href: entryPath(entry),
   });
 }
 

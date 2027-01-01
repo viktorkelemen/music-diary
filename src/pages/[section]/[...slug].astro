@@ -9,23 +9,26 @@ import AudioGallery from "../../components/AudioGallery.astro";
 import ArticleTools from "../../components/ArticleTools.astro";
 import { getCollection, render } from "astro:content";
 import { SITE_TITLE, SITE_URL, AUTHOR } from "../../consts";
+import { entryPath, entrySection, isPractice } from "../../lib/entry-kind";
 import { toExcerpt } from "../../lib/excerpt";
 
 export async function getStaticPaths() {
   const entries = await getCollection("entries");
   return entries.map((entry) => ({
-    params: { slug: entry.id },
+    params: { section: entrySection(entry), slug: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
 const { data } = entry;
+const practice = isPractice(entry);
+const backHref = practice ? "/practice" : "/";
 const { Content } = await render(entry);
 // Bound the display size for long names and recording identifiers.
 const longestWord = Math.max(...data.title.split(/\s+/).map((word: string) => word.length));
 const related = data.unlisted ? [] : (await getCollection("entries"))
-  .filter(other => !other.data.unlisted && other.id !== entry.id)
+  .filter(other => !other.data.unlisted && other.id !== entry.id && isPractice(other) === practice)
   .map(other => ({ entry: other, score: (other.data.tags ?? []).filter(tag => data.tags?.includes(tag)).length }))
   .filter(item => item.score > 0)
   .sort((a,b) => b.score - a.score || b.entry.data.date.getTime() - a.entry.data.date.getTime())
@@ -37,7 +40,7 @@ const board = data.moodboard ?? [];
 const photo = board.find(item => item.type === "image");
 const firstImage = data.previewImage?.src ?? photo?.src;
 
-const canonicalURL = new URL(`/entry/${entry.id}`, Astro.site).href;
+const canonicalURL = new URL(entryPath(entry), Astro.site).href;
 const ogImageURL = new URL(firstImage ?? "/og-default.png", Astro.site).href;
 
 const jsonLd = {
@@ -99,7 +102,7 @@ const useGallery = fileItems.length > 4;
   jsonLd={jsonLd}
   noindex={data.unlisted}
 >
-  <a class="back-link" href="/">&larr; Journal</a>
+  <a class="back-link" href={backHref}>&larr; {practice ? "Practice" : "Journal"}</a>
   <article class="entry-page">
     <div class:list={["entry-poster", { "with-media": hasMedia }]}>
       <header>
@@ -112,7 +115,7 @@ const useGallery = fileItems.length > 4;
             {data.tags.map((tag) => (
               data.unlisted
                 ? <span class="tag">#{tag}</span>
-                : <a href={`/tag/${tag}`} class="tag">#{tag}</a>
+                : <a href={tag === "practice" ? "/practice" : `/tag/${tag}`} class="tag">#{tag}</a>
             ))}
           </div>
         )}
@@ -173,9 +176,9 @@ const useGallery = fileItems.length > 4;
     )}
   </article>
   <ArticleTools />
-  {related.length > 0 && <section class="related-entries"><h2>From the same workbench</h2>{related.map(({entry: other}) => <a href={`/entry/${other.id}`}><span>{other.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>{other.data.title} ↗</a>)}</section>}
+  {related.length > 0 && <section class="related-entries"><h2>{practice ? "Other practice sessions" : "From the same workbench"}</h2>{related.map(({entry: other}) => <a href={entryPath(other)}><span>{other.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>{other.data.title} ↗</a>)}</section>}
 
-  <a class="back-link" href="/">&larr; All entries</a>
+  <a class="back-link" href={backHref}>&larr; {practice ? "All practice sessions" : "All entries"}</a>
 </Layout>
 
 <script>

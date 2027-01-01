@@ -4,7 +4,7 @@ import AudioPlayer from "./AudioPlayer.astro";
 import SoundCloudEmbed from "./SoundCloudEmbed.astro";
 import type { CollectionEntry } from "astro:content";
 import { toExcerpt } from "../lib/excerpt";
-import { entryKind } from "../lib/entry-kind";
+import { entryKind, entryPath } from "../lib/entry-kind";
 interface Props { entry: CollectionEntry<"entries">; }
 const { entry } = Astro.props;
 const { data } = entry;
@@ -26,13 +26,13 @@ const singleYouTube = videos.length === 1 && /(?:youtube\.com|youtu\.be)\//.test
       <time datetime={data.date.toISOString()}>{formattedDate}</time>
       <span>{entryKind(entry)}</span>
     </div>
-    <h2><a href={`/entry/${entry.id}`}>{data.title.split(/(\S+-\S+)/).map((part, i) =>
+    <h2><a href={entryPath(entry)}>{data.title.split(/(\S+-\S+)/).map((part, i) =>
       i % 2 ? <span class="compound">{part}</span> : part
     )}</a></h2>
   </header>
   {hasMedia && <div class="entry-summary">
     {image && (
-      <a class="preview-image" href={`/entry/${entry.id}`} aria-label={data.title}>
+      <a class="preview-image" href={entryPath(entry)} aria-label={data.title}>
         <img src={image.src} alt={image.caption ?? ""} loading="lazy" />
       </a>
     )}
@@ -42,7 +42,7 @@ const singleYouTube = videos.length === 1 && /(?:youtube\.com|youtu\.be)\//.test
       </div>
     )}
     {audio.length > 0 && (audio.length > 4 ? (
-      <a class="audio-teaser" href={`/entry/${entry.id}`}>{audio.length} audio samples — listen ↗</a>
+      <a class="audio-teaser" href={entryPath(entry)}>{audio.length} audio samples — listen ↗</a>
     ) : (
       <div class="audio-list">
         {audio.map(item => item.url.includes("soundcloud.com") ? <SoundCloudEmbed url={item.url} /> : <AudioPlayer url={item.url} />)}
@@ -55,7 +55,7 @@ const singleYouTube = videos.length === 1 && /(?:youtube\.com|youtu\.be)\//.test
     )}</p>
   )}
   <div class="entry-actions">
-    <a class="entry-read" href={`/entry/${entry.id}`}>Read the entry ↗</a>
+    <a class="entry-read" href={entryPath(entry)}>Read the entry ↗</a>
     {singleYouTube && <a class="video-fallback" href={videos[0]} target="_blank" rel="noopener">Watch on YouTube ↗</a>}
   </div>
 </article>
