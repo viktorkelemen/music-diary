@@ -3,17 +3,20 @@ import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { entryPath, isPractice } from "../../lib/entry-kind";
 import { toExcerpt } from "../../lib/excerpt";
+import PracticeComparison from "../../components/PracticeComparison.astro";
 
 const sessions = (await getCollection("entries"))
   .filter(entry => !entry.data.unlisted && isPractice(entry))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<Layout journal title="Practice — Viktor’s Patchlog" description="Eurorack improvisations, listening notes, full takes and exercises for the next session.">
+<Layout journal title="Practice — Viktor’s Patchlog" description="Compare three Eurorack sessions from 30 December 2026 to 1 January 2027. Listen to the excerpts, read both perspectives and explore the full takes.">
   <div class="practice">
     <header>
       <h1>Practice</h1>
-      <span>{sessions.length} {sessions.length === 1 ? "session" : "sessions"}</span>
+      <a class="jump" href="#sessions">All sessions ({sessions.length}) ↓</a>
     </header>
+    <PracticeComparison />
+    <h2 id="sessions">All sessions</h2>
     {sessions.map(entry => {
       const { title, listeningGuide } = entry.data;
       const guide = `/listening/${entry.id}/`;
@@ -44,6 +47,7 @@ const sessions = (await getCollection("entries"))
   const reels = document.querySelectorAll<HTMLAudioElement>(".preview audio");
   for (const reel of reels) {
     reel.addEventListener("play", () => {
+      window.dispatchEvent(new CustomEvent("patchlog:play", { detail: reel }));
       for (const other of reels) if (other !== reel) other.pause();
     });
   }
@@ -51,7 +55,9 @@ const sessions = (await getCollection("entries"))
 
 <style>
   .practice { max-width: 1120px; margin: clamp(36px, 5vw, 80px) auto; }
-  header { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; border-bottom: 1px solid var(--fg); padding-bottom: 18px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; border-bottom: 1px solid var(--fg); padding-bottom: 18px; }
+  .jump { font: 500 15px/1.4 var(--plex); white-space: nowrap; }
+  #sessions { scroll-margin-top: 20px; font-size: clamp(30px, 3vw, 42px); padding: 0 0 16px; border-bottom: 1px solid var(--fg); }
   h1, h2, p { margin: 0; }
   h1 { font: 550 clamp(40px, 5vw, 72px)/1.05 var(--display); letter-spacing: -.05em; }
   span { color: var(--muted); font: 400 13px/1.5 var(--mono); }

@@ -1,0 +1,157 @@
+---
+import { sessions, groups, guide, clock } from "../lib/practice-comparison.js";
+import peaks from "../data/three-session-peaks.json";
+
+function waveform(id: string) {
+  return peaks[id as keyof typeof peaks].map((value, i) =>
+    "M" + (3 * i + 1) + "," + (23 - value) + "v" + (2 * value)
+  ).join("");
+}
+---
+<section id="comparison" aria-labelledby="comparison-title">
+  <div class="heading">
+    <h2 id="comparison-title">Comparing three sessions</h2>
+    <span>30 Dec 2026 – 1 Jan 2027</span>
+  </div>
+  <p class="intro">I stripped the patch back to five modules on 31 December, leaving out Multigrain and the extra filters. On 1 January I used the same setup without the hi-hats.</p>
+
+  <div class="tools" hidden>
+    <div role="group" aria-label="Listening question">
+      {groups.map((group, i) => (
+        <button type="button" class="question" aria-pressed={i === 0 ? "true" : "false"} aria-controls={"set-" + i}>
+          {group.question}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="sequence">Play all three · 0:54</button>
+  </div>
+  <div class="visually-hidden" role="status"></div>
+  {groups.map((group, i) => (
+    <section id={"set-" + i} class="set" aria-label={group.question}>
+      <h3 class="plain">{group.question}</h3>
+      <div class="labels columns" aria-hidden="true">
+        <span>Excerpt</span><span>Musician</span><span>Listener</span>
+      </div>
+      {group.clips.map((clip, j) => {
+        const date = sessions[j];
+        const name = date.date + " · " + clip.title;
+        const path = waveform(clip.id);
+        const range = clock(clip.start) + "–" + clock(clip.start + 18);
+        return (
+          <div class="cut columns" data-name={name}>
+            <div class="example">
+              <div class="source">
+                <time datetime={date.day}>{date.date}</time>
+                <a href={guide(j, clip.cue)} aria-label={"Listening guide for " + date.label + ", take " + clip.take + ", " + range}>
+                  Take {clip.take} · {range} ↗
+                </a>
+              </div>
+              <h4>{clip.title}</h4>
+              <div class="transport" hidden>
+                <button type="button" class="toggle" aria-label={"Play " + name}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path class="start" d="M5 2L18 10L5 18Z" />
+                    <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z" />
+                  </svg>
+                </button>
+                <div class="wave">
+                  <svg viewBox="0 0 348 46" preserveAspectRatio="none" aria-hidden="true">
+                    <path d={path} fill="none" stroke="currentColor" stroke-width="2" />
+                    <path class="played" d={path} fill="none" stroke="var(--accent)" stroke-width="2" />
+                  </svg>
+                  <input type="range" aria-label={"Seek " + name} min="0" max="18" step="0.1" value="0" />
+                </div>
+                <span class="time">0:00</span>
+              </div>
+              <a class="plain file" href={"/listening/three-sessions/" + clip.id + ".wav"}>Play the 18-second WAV</a>
+            </div>
+            <p><strong>Musician</strong>{clip.musician}</p>
+            <p><strong>Listener</strong>{clip.listener}</p>
+          </div>
+        );
+      })}
+    </section>
+  ))}
+  <p class="error" role="alert" hidden></p>
+  <p class="credits">Six 18-second excerpts from the original recordings, matched to −26 LUFS. I used ChatGPT to compare 21 excerpts and nine longer passages from the three sessions.</p>
+
+  <div class="reflection">
+    <div>
+      <h3>Listening back</h3>
+      <p>The <a href={guide(0,"x6")}>pulses that turn into a long, mournful tone</a> on 30 December give that session its emotional depth. In the busiest passages, the bass and the upper chatter compete for attention. On the 31st the phrasing gets more playful, especially when a familiar pair of notes comes back after a pitch bend. On 1 January the <a href={guide(2,"x6")}>gaps between clicks</a> make even two short chirps feel like an event. Over a full minute, though, the pattern could use one more change.</p>
+    </div>
+    <div>
+      <h3>Next patch</h3>
+      <p>Keep the five modules and leave the hats out. Start with the <a href={guide(2,"2")}>low pulse and buzz at 2:40</a> from 1 January. Bring back one soft pitched figure from the 30th. Let it repeat four times, interrupt one cycle, then bring it back in the same place, as in <a href={guide(1,"5")}>take 6 on the 31st</a>.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../lib/comparison-player.js";
+</script>
+
+<style>
+  #comparison { scroll-margin-top: 22px; padding: clamp(24px, 3vw, 40px) 0 clamp(46px, 6vw, 76px); }
+  h2, h3, h4, p { margin: 0; }
+  .heading, .tools, .source { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 14px; }
+  h2 { font: 550 clamp(29px, 3vw, 42px)/1.13 var(--display); letter-spacing: -.04em; }
+  .heading span, time, .time, .source a, .labels, strong { font: 400 12px/1.5 var(--mono); color: var(--muted); }
+  .heading span { font-size: 13px; }
+  .intro { max-width: 69ch; margin: 14px 0 22px; font-size: clamp(17px,1.42vw,20px); line-height: 1.5; }
+  .tools { align-items: center; margin-bottom: 18px; gap: 12px 16px; }
+  .tools > div { display: flex; gap: clamp(14px,2.4vw,32px); flex-wrap: wrap; }
+  button { background: transparent; border: none; color: inherit; padding: 0; }
+  .question { display: block; min-height: 44px; border-bottom: 3px solid transparent; color: var(--muted); font: 500 clamp(15px,1.4vw,18px)/1.3 var(--plex); }
+  .question[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); font-weight: 600; }
+  .question:hover { color: var(--fg); }
+  .sequence { padding: 10px 17px; font: 500 15px/1.2 var(--plex); border: 1px solid var(--fg); min-height: 42px; border-radius: 32px; }
+  .sequence:hover, .toggle { background: var(--fg); color: var(--bg); }
+  .columns { display: grid; grid-template-columns: 32% 1fr 1fr; gap: clamp(20px,3vw,44px); }
+  .labels, strong { text-transform: uppercase; letter-spacing: .07em; }
+  .labels { padding: 11px 0; border-block: 1px solid var(--border); }
+  .cut { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .source { align-items: center; gap: 4px 10px; }
+  .source a { text-underline-offset: 3px; }
+  time { font-weight: 600; font-size: 14px; color: var(--fg); }
+  h4 { font: 550 20px/1.2 var(--display); letter-spacing: -.025em; margin: 6px 0 12px; }
+  .transport { display: flex; gap: 12px; align-items: center; }
+  .toggle { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+  .toggle svg { width: 17px; height: 17px; fill: currentColor; }
+  .active, .toggle:hover { background: var(--accent); color: var(--fg); }
+  .wave { flex: 1; position: relative; height: 44px; --progress: 0%; }
+  .wave svg, input { width: 100%; height: 100%; position: absolute; inset: 0; }
+  .played { clip-path: inset(0 calc(100% - var(--progress)) 0 0); }
+  .wave:after { content: ""; position: absolute; inset: 0 auto 0 var(--progress); width: 1px; background: var(--fg); pointer-events: none; }
+  .wave input { margin: 0; opacity: 0; cursor: pointer; }
+  .wave:focus-within { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .cut p, .reflection p { font-size: clamp(16px,1.23vw,18px); line-height: 1.5; }
+  .enhanced .plain, strong, .toggle .pause, .active .start { display: none; }
+  .toggle.active .pause { display: block; }
+  .credits, .error { font: 400 14px/1.5 var(--plex); color: var(--muted); margin-top: 14px; }
+  .error { font-weight: 600; }
+  .reflection { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 5vw, 68px); padding-top: 32px; }
+  h3 { font: 550 24px/1.2 var(--display); letter-spacing: -.03em; margin: 0 0 10px; }
+  @media (max-width: 900px) {
+    .columns { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px 30px; }
+    .labels { display: none; }
+    .set { border-top: 1px solid var(--border); }
+    strong { display: block; margin-bottom: 4px; }
+    .example { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+    .transport { grid-column: 2; grid-row: 1/3; }
+    .source { justify-content: flex-start; }
+    h4 { margin-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    .columns, .reflection, .example { grid-template-columns: minmax(0,1fr); }
+    .example { gap: 6px; }
+    h4 { margin: 0; }
+    .source { justify-content: space-between; }
+    .transport { grid-row: auto; grid-column: auto; margin-top: 4px; }
+    .tools > div { flex: 1 0 100%; }
+    .tools { margin-bottom: 16px; }
+    .question { font-size: clamp(13px,3.9vw,16px); }
+    .sequence { font-size: 14px; min-height: 44px; }
+    .heading { gap: 10px; }
+  }
+</style>
