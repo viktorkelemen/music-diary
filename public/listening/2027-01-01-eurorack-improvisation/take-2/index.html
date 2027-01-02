@@ -20,15 +20,15 @@ h3{font-weight:550;letter-spacing:-.03em}
 svg{display:block}
 .icon{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .wrap{width:min(1210px,90%);margin:auto}
-.micro,.num,.indexhead,small,.idx,.time,.label,.mins,.filelink{font:12px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.micro,.num,.indexhead,small,.idx,.time,.label,.filelink{font:12px/1.45 var(--mono);font-variant-numeric:tabular-nums}
 .micro,.label,.indexhead{text-transform:uppercase;letter-spacing:.075em;font-size:11px;font-weight:500}
 .accent{color:var(--redtext)}
 header{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
-.brand,nav,.inline,.buttons,.setbtn,.linkline,.filelink,.pick,.reelbtn{display:flex;align-items:center;gap:9px}
+.brand,nav,.inline,.buttons,.setbtn,.linkline,.filelink,.reelbtn{display:flex;align-items:center;gap:9px}
 .brand{font-weight:600;font-size:17px;letter-spacing:-.04em}
 
 nav{gap:clamp(15px,2.8vw,40px);font-size:14px}
-nav a,.pick,.filelink{text-decoration:none}
+nav a,.filelink{text-decoration:none}
 nav a:last-child{display:flex;gap:4px;align-items:center}
 .hero{padding:24px 0 26px}
 .hero .micro{color:var(--muted);display:flex;align-items:center;gap:11px}
@@ -114,21 +114,7 @@ section.article{padding:60px 0;border-bottom:1.5px solid var(--ink)}
 .textgrid{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .textgrid article{border-top:1px solid var(--rule);padding-top:15px}
 .textgrid h3{font-size:20px;margin-bottom:8px}
-.textgrid p,.stage p{font-size:15px;line-height:1.55}
-.stage{display:grid;grid-template-columns:110px 112px 1fr 1.5fr;gap:20px;border-top:1px solid var(--rule);padding:17px 0;align-items:center}
-.stage b{font-size:18px;letter-spacing:-.025em;font-weight:550}
-.mins{font-size:16px}
-.mins small{color:var(--muted)}
-.playcuts{display:flex;gap:5px}
-.pick{font:13px var(--mono);border:1px solid #b5b5aa;border-radius:20px;gap:3px;padding:4px 8px}
-.pick .icon{width:12px;height:12px}
-.pick:hover{background:var(--ink);color:white}
-#plan{margin-top:32px}
-.practice{margin-top:36px;display:grid;grid-template-columns:1fr 2fr;gap:32px;background:var(--ink);color:var(--paper);padding:32px}
-.practice h3{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.04em}
-.practice h3 span{color:#ff7452}
-.practice p{font-size:17px;line-height:1.5;max-width:69ch}
-.practice p+p{margin-top:12px}
+.textgrid p{font-size:15px;line-height:1.55}
 #files ul{padding:0;margin:24px 0 0}
 #files li{list-style:none;display:grid;grid-template-columns:minmax(246px,1.6fr) 1.1fr .6fr .5fr;gap:15px;align-items:center;border-top:1px solid var(--rule);padding:12px 0;font-size:14px}
 #files li span:nth-child(n+3){text-align:right;font:13px var(--mono);white-space:nowrap}
@@ -138,19 +124,19 @@ section.article{padding:60px 0;border-bottom:1.5px solid var(--ink)}
 footer{padding:23px 0 50px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--muted);font-size:13px}
 footer a{white-space:nowrap}
 @media(max-width:1100px){
-.index{padding-right:20px}.detail{padding-left:23px}.listen{grid-template-columns:36% 1fr}.indexhead,.row{grid-template-columns:24px 1fr 60px 58px;padding:0 6px}.indexhead{font-size:9px}.row{font-size:14px;min-height:52px}.dots{gap:3px}.dots i{width:6px;height:6px}.persp{gap:18px}.reelbtn{font-size:12px}.index h2{font-size:21px}.lpos{font-size:10.5px}.teststats{flex-wrap:wrap;gap:6px 16px}.teststats>span+span{padding:0;border:none}.stage{grid-template-columns:97px 100px 1fr 1.4fr;gap:12px}
+.index{padding-right:20px}.detail{padding-left:23px}.listen{grid-template-columns:36% 1fr}.indexhead,.row{grid-template-columns:24px 1fr 60px 58px;padding:0 6px}.indexhead{font-size:9px}.row{font-size:14px;min-height:52px}.dots{gap:3px}.dots i{width:6px;height:6px}.persp{gap:18px}.reelbtn{font-size:12px}.index h2{font-size:21px}.lpos{font-size:10.5px}.teststats{flex-wrap:wrap;gap:6px 16px}.teststats>span+span{padding:0;border:none}
 }
 @media(max-width:880px){
-.wrap{width:91%}.hero{padding:26px 0}.hero p{font-size:18px;max-width:94%}.hero h1{font-size:4.1vw}.listen{display:flex;flex-direction:column}.detail{order:-1;padding:20px 0 22px}.index{border-right:none;border-top:1px solid var(--rule);padding:19px 0}.indexhead,.row{grid-template-columns:34px 1fr 90px 86px;padding:0 9px}.indexhead{font-size:10px}.row{font-size:15px;min-height:44px}.dots{gap:5px}.dots i{width:7px;height:7px}.index-top{margin-bottom:13px}.brand{font-size:15px}.stage{grid-template-columns:76px 104px 1fr}.stage p{grid-column:3/4;margin-top:-6px}.textgrid{gap:18px}.persp{gap:28px}.practice{padding:24px}.article .lead{font-size:19px}section.article{padding:40px 0}.lpos{font-size:12px}.filelink{font-size:13px}}
+.wrap{width:91%}.hero{padding:26px 0}.hero p{font-size:18px;max-width:94%}.hero h1{font-size:4.1vw}.listen{display:flex;flex-direction:column}.detail{order:-1;padding:20px 0 22px}.index{border-right:none;border-top:1px solid var(--rule);padding:19px 0}.indexhead,.row{grid-template-columns:34px 1fr 90px 86px;padding:0 9px}.indexhead{font-size:10px}.row{font-size:15px;min-height:44px}.dots{gap:5px}.dots i{width:7px;height:7px}.index-top{margin-bottom:13px}.brand{font-size:15px}.textgrid{gap:18px}.persp{gap:28px}.article .lead{font-size:19px}section.article{padding:40px 0}.lpos{font-size:12px}.filelink{font-size:13px}}
 @media(max-width:650px){
 .wrap{width:90%}header{height:auto;display:block;padding:18px 0 12px}nav{justify-content:space-between;gap:6px;margin-top:16px;font-size:13px}.brand{font-size:17px}
 .hero{padding:26px 0 24px;display:block;position:relative}.hero .micro{font-size:10px;gap:7px}.hero h1{font-size:clamp(23px,7.2vw,37px);line-height:1.15;margin:10px 0 12px}.hero time{display:block;font-size:.75em;margin-top:3px}.hero time:before{content:none}.hero p{font-size:15px;max-width:100%;line-height:1.42;padding-right:0}
 .meta{font-size:10px;gap:6px}.chip{font-size:11px;padding:7px 9px}.tracktitle{font-size:clamp(26px,6vw,33px);margin:12px 0 13px}.play{width:46px;height:46px}.play .icon{width:23px;height:23px}.playline{gap:13px}.scrub{height:70px}.under{margin:8px 0 14px;gap:5px}.lpos{order:3;flex-basis:100%;font-size:11px}.persp{grid-template-columns:1fr;gap:16px}.persp h3{margin-bottom:5px;font-size:16px}.persp p,.try,.extra{font-size:15px}.try{margin-top:12px}.indexhead,.row{grid-template-columns:23px 1fr 60px 58px;padding:0 5px}.row{font-size:14px;min-height:48px}.indexhead{font-size:9px}.dots{gap:3px}.dots i{width:6px;height:6px}.idx{font-size:11px}
-.testgrid,.textgrid,.practice{grid-template-columns:1fr}.testgrid{gap:22px;margin-top:21px}.test .scrub{height:68px;margin:12px 0 5px}.teststats{font-size:13px}.teststats b{font-size:17px}.test button{font-size:17px}.test .title small{font-size:11px}.stage{grid-template-columns:1fr auto;gap:9px}.stage b,.stage p{grid-column:1/-1}.stage p{margin-top:-3px}.practice{gap:15px;padding:22px}.practice p{font-size:15px}.practice h3 br{display:none}.textgrid{margin-top:23px}.textgrid h3{font-size:18px}.article .micro{font-size:10px;margin-bottom:11px}
+.testgrid,.textgrid{grid-template-columns:1fr}.testgrid{gap:22px;margin-top:21px}.test .scrub{height:68px;margin:12px 0 5px}.teststats{font-size:13px}.teststats b{font-size:17px}.test button{font-size:17px}.test .title small{font-size:11px}.textgrid{margin-top:23px}.textgrid h3{font-size:18px}.article .micro{font-size:10px;margin-bottom:11px}
 #files li{grid-template-columns:1fr auto;gap:3px 10px;font-size:13px}#files li span:nth-child(2){grid-row:2;color:var(--muted)}#files li span:nth-child(n+3){font-size:11px}footer{font-size:12px;align-items:flex-start}.filelink{font-size:13px;overflow-wrap:anywhere}
 }
 @media(max-width:375px){.detailhead{flex-wrap:wrap}.index h2{font-size:19px}nav{font-size:12px}.hero .micro{font-size:9px}}
-@media print{body{background:#fff;color:#000}.wrap{width:100%}nav,.listen,.buttons,.test .play,footer a,.cursor,.pick svg{display:none!important}.onlyprint{display:block!important}.hero{display:block}.onlyprint article,.testgrid,.practice,.stage{break-inside:avoid}.onlyprint article{padding:12px 0;border-top:1px solid}.onlyprint p{margin-top:6px}section.article{padding:24px 0}.practice{background:white;color:black;border:1px solid black}.filelink{font-size:12px}}
+@media print{body{background:#fff;color:#000}.wrap{width:100%}nav,.listen,.buttons,.test .play,footer a,.cursor{display:none!important}.onlyprint{display:block!important}.hero{display:block}.onlyprint article,.testgrid{break-inside:avoid}.onlyprint article{padding:12px 0;border-top:1px solid}.onlyprint p{margin-top:6px}section.article{padding:24px 0}.filelink{font-size:12px}}
 #blind{color:var(--muted);font-size:12px;display:block;margin:-6px 0 12px auto;text-decoration:underline;text-underline-offset:3px}
 #blind:hover{color:var(--redtext)}
 .blind .review,.blind .legend,.blind .dots,.blind .indexhead span:nth-child(n+3){display:none}
@@ -201,14 +187,13 @@ footer a{white-space:nowrap}
 <symbol id="loop" viewBox="0 0 24 24"><path d="M4 11V8Q4 5 7 5H19M16 2L19 5 16 8M20 13V16Q20 19 17 19H5M8 16L5 19 8 22"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6H18V17"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3V20M5 13L12 20 19 13"/></symbol>
-<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4M5 11L12 4 19 11"/></symbol>
 <symbol id="prev" viewBox="0 0 24 24"><path d="M4 5V19M19 5L8 12 19 19Z" fill="currentColor"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M20 5V19M5 5L16 12 5 19Z" fill="currentColor"/></symbol>
 </defs></svg>
 <div class="wrap">
 <header>
 <a class="brand" style="text-decoration:none" href="/practice/2027-01-01-eurorack-improvisation">← Practice entry</a>
-<nav aria-label="Sections"><a href="#listen">Excerpts</a><a href="#practice">Rehearsal</a><a href="#files">WAV files <svg class="icon"><use href="#down"/></svg></a></nav>
+<nav aria-label="Sections"><a href="#listen">Excerpts</a><a href="#files">WAV files <svg class="icon"><use href="#down"/></svg></a></nav>
 </header>
 <div class="takes" role="navigation" aria-label="January 1 takes"><a href="/listening/2027-01-01-eurorack-improvisation/">Take 1 <span>· 12:13</span></a><a href="/listening/2027-01-01-eurorack-improvisation/take-2/" aria-current="page">Take 2 <span>· 8:06</span></a></div>
 <div class="hero"><div><div class="micro">Take 2 of 2 <i class="sep"></i> 8:06 <i class="sep"></i> Stereo</div>
@@ -254,13 +239,6 @@ footer a{white-space:nowrap}
 </section>
 <noscript><style>.listen{display:none!important}.onlyprint{display:block!important}</style><p>Enable JavaScript for embedded playback. WAV files are linked in the archive below.</p></noscript>
 <div class="onlyprint"><article><h3>01 · Clicks between gaps · 0:37–0:55</h3><p><b>Musician</b> A low hit and a short popping sound lock together. Around 0:47 the line thins to a few ticks. The timing of the pops is much clearer when they come back.</p><p><b>Listener</b> It almost sounds like a record skipping. I get used to the stumble and start expecting the next one. The high slide at the end catches me off guard.</p><p><b>Try it</b> Keep the low pulse going. Leave two holes in the upper pattern, then fill only the second one.</p></article><article><h3>02 · Kick to ticking · 2:17–2:35</h3><p><b>Musician</b> Listen to the handover. The kick breaks into pairs, a much faster ticking starts behind it, and the last low hit drops out around 2:31.</p><p><b>Listener</b> At first I follow the thumps. When they disappear I realize I’ve already started following the finer sound. I’d give that change a few seconds on its own.</p><p><b>Try it</b> Fade the fast part in over four low hits. Drop the low part on the fifth and see whether the beat stays clear.</p></article><article><h3>03 · Bent notes over ticks · 3:46–4:04</h3><p><b>Musician</b> The ticking speeds up and slows down in little waves. Around 3:53 a bent, almost brassy note cuts across it. The ticks are still there when the pitch falls away.</p><p><b>Listener</b> The bent note sounds like someone interrupting a conversation. It makes me hear the small changes in the ticking when I turn my attention back to it.</p><p><b>Try it</b> Let the clicks change speed on their own. Play one long reply against them. Wait for the clicks to become interesting again before replying.</p></article><article><h3>04 · A pulse turns into a tone · 4:24–4:42</h3><p><b>Musician</b> The tight rattle opens into individual taps. Around 4:37 the gaps close again and I hear one high pitch. The two changes in spacing give this short passage its shape.</p><p><b>Listener</b> The dry taps in the middle hold me. Once the tone rises it takes over, and I start hoping to hear one of those taps again.</p><p><b>Try it</b> Stop the rise a moment earlier. Let one dry tap land in the space it leaves.</p></article><article><h3>05 · The beat through a pause · 5:51–6:09</h3><p><b>Musician</b> A low knock and a small chirp keep trading places. The pattern cuts out near 5:59. A short burst of the same low hits comes back around 6:03.</p><p><b>Listener</b> I find myself filling in the missing hits. The first few knocks after the pause feel familiar, and the next gap takes me by surprise.</p><p><b>Try it</b> Tap through the pause. Try the break again with one fewer beat, then one more. Record where the return feels most convincing.</p></article><article><h3>06 · A sudden low roll · 6:52–7:10</h3><p><b>Musician</b> After the isolated high sounds, the low hits run together around 6:59. They start to sound like one vibrating surface. The change is striking, but the detail in the attacks gets harder to hear.</p><p><b>Listener</b> The first impact is enormous after so much space. Once I know what the roll sounds like I want to hear it open up again.</p><p><b>Try it</b> Let the roll last for two cycles. Cut back to a single kick for one cycle, then bring the roll back.</p></article><article><h3>07 · The exposed kick · 7:33–7:51</h3><p><b>Musician</b> Around 7:36 the thick low sound splits into separate knocks. Bursts of the roll and a few short chirps interrupt them. The spaces between hits keep getting longer.</p><p><b>Listener</b> The last few spaced hits feel like an ending. In the longer cut I hear the piece start up once more. I’m curious which ending I’d remember the next day.</p><p><b>Try it</b> Compare stopping at 7:51 with the recorded ending at 8:06. Leave the same amount of quiet after each one.</p></article></div>
-<section class="article" id="practice">
-<div class="micro accent">Rehearsal &nbsp; / &nbsp; Pauses and returns</div>
-<h2>15-minute rehearsal plan</h2>
-<p class="lead">See how much of a pattern can disappear before the beat becomes hard to follow.</p>
-<div id="plan"><div class="stage"><span class="mins">0–3 <small>min</small></span><div class="playcuts"><a href="#listen" class="pick" data-pick="1">01 <svg class="icon"><use href="#up"/></svg></a></div><b>Learn the pattern</b><p>Settle on a short figure with a low hit and one dry answer. Play it until the gap between them feels familiar.</p></div><div class="stage"><span class="mins">3–6 <small>min</small></span><div class="playcuts"><a href="#listen" class="pick" data-pick="2">02 <svg class="icon"><use href="#up"/></svg></a></div><b>Change the timekeeper</b><p>Let a faster ticking sound enter under the kick. Take the kick out while the two still fit together.</p></div><div class="stage"><span class="mins">6–9 <small>min</small></span><div class="playcuts"><a href="#listen" class="pick" data-pick="3">03 <svg class="icon"><use href="#up"/></svg></a></div><b>Interrupt once</b><p>Bend a single note across the ticking, then wait. Notice which sound your ear follows after the bend.</p></div><div class="stage"><span class="mins">9–12 <small>min</small></span><div class="playcuts"><a href="#listen" class="pick" data-pick="5">05 <svg class="icon"><use href="#up"/></svg></a></div><b>Play the pause</b><p>Leave the whole pattern out for a few beats. Bring it back with the exact same spacing.</p></div><div class="stage"><span class="mins">12–15 <small>min</small></span><div class="playcuts"><a href="#listen" class="pick" data-pick="7">07 <svg class="icon"><use href="#up"/></svg></a></div><b>Try two endings</b><p>Stop while the kicks are still far apart. On the next pass, play one last roll and let it fall back into separate hits.</p></div></div>
-<div class="practice"><h3>Compare the gaps</h3><div><p>In <a href="/listening/2027-01-01-eurorack-improvisation/?clip=6#listen">Take 1 at 8:40</a>, the clicks leave room for the kick. In <a class="pick" data-pick="5" href="#listen" style="display:inline;padding:0;border:none;font:inherit;text-decoration:underline">Take 2 at 5:51</a>, both sounds disappear for a moment.</p><p>Tap through each gap. Which return is easier to predict?</p></div></div>
-</section>
 <section class="article" id="files"><div class="micro accent">Audio archive &nbsp; / &nbsp; 48 kHz · 24-bit stereo</div>
 <h2>WAV files</h2>
 <p class="desc">The full recording, seven short cuts and three longer cuts keep their original levels. The reel matches the seven excerpts to −24 LUFS each.</p>
@@ -392,7 +370,6 @@ function choose(id,run=false,t=0){
 }
 function flip(){playing?stop():start()}
 function step(j){choose(((num-1+j+7)%7)+1,playing)}
-function jump(i){choose(i,playing);$('listen').scrollIntoView({block:'start'})}
 function wire(node,id){
  let dragging=false;
  function go(x){
@@ -426,7 +403,6 @@ $('prevBtn').onclick=()=>step(-1);$('nextBtn').onclick=()=>step(1);
 $('short').onclick=()=>{if(key.startsWith('x'))choose(num,playing)};
 $('long').onclick=()=>{if(!key.startsWith('x'))choose('x'+num,playing)};
 all('[data-track]').forEach(b=>b.onclick=()=>{choose(b.dataset.track,playing);if(innerWidth<=880)$('listen').scrollIntoView()});
-all('[data-pick]').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.dataset.pick)});
 [$('audio-full'),$('audio-reel')].forEach(a=>{a.ontimeupdate=()=>{if(el===a&&playing&&!a.seeking&&a.currentTime>=F[key].offset+F[key].duration){cancelAnimationFrame(frame);tick()}}});
 $('blind').onclick=()=>{
  let hidden=$('listen').classList.toggle('blind');

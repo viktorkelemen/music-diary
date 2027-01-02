@@ -65,4 +65,4 @@ In the second take, compare 7:20 with 8:10. Both passages have about the same pr
 
 The part I want to work on starts at [16:05 in take 3](/listening/2026-12-30-eurorack-improvisation/?clip=5#listen). A little pitched pattern carries on under the percussion. When the bass drops away, I can still hear it.
 
-I used ChatGPT to measure the recordings and review the excerpts from a musician’s and a listener’s perspective. The notes include a 15-minute practice plan. The WAVs below keep the recorded levels, except for the comparison reel.
+I used ChatGPT to measure the recordings and review the excerpts from a musician’s and a listener’s perspective. The WAVs below keep the recorded levels, except for the comparison reel.
