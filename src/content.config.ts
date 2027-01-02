@@ -12,6 +12,7 @@ const entries = defineCollection({
       focus: z.string(),
       takes: z.number().int().positive(),
       duration: z.string(),
+      separateGuides: z.boolean().optional(),
     }).optional(),
     // Unlisted entries still build, but stay off the home page,
     // pagination, tags, calendar, RSS and sitemap, and is marked noindex.

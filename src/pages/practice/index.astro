@@ -27,14 +27,30 @@ const sessions = (await getCollection("entries"))
             <p>{listeningGuide?.focus ?? toExcerpt(entry.body ?? "")}</p>
             <div class="links">
               <a href={entryPath(entry)}>Open session &rarr;</a>
-              {listeningGuide && <a href={guide}>Listening notes and A/B player</a>}
+              {listeningGuide && (listeningGuide.separateGuides ? (
+                <>
+                  <a href={guide}>Take 1 · Notes and A/B player</a>
+                  <a href={guide + "take-2/"}>Take 2 · Listening notes</a>
+                </>
+              ) : <a href={guide}>Listening notes and A/B player</a>)}
             </div>
           </div>
           {listeningGuide && (
             <div class="preview">
               <span>{listeningGuide.takes} {listeningGuide.takes === 1 ? "take" : "takes"} · {listeningGuide.duration}</span>
-              <audio controls preload="metadata" aria-label={`Comparison reel for ${title}`} src={guide + "reel.mp3"}></audio>
-              <small>Comparison reel · Seven excerpts at matched loudness</small>
+              {listeningGuide.separateGuides ? (
+                <>
+                  <small>Take 1 · Seven matched excerpts</small>
+                  <audio controls preload="none" aria-label={`Take 1 comparison reel for ${title}`} src={guide + "reel.mp3"}></audio>
+                  <small>Take 2 · Seven matched excerpts</small>
+                  <audio controls preload="none" aria-label={`Take 2 comparison reel for ${title}`} src={guide + "take-2/reel.mp3"}></audio>
+                </>
+              ) : (
+                <>
+                  <audio controls preload="metadata" aria-label={`Comparison reel for ${title}`} src={guide + "reel.mp3"}></audio>
+                  <small>Comparison reel · Seven excerpts at matched loudness</small>
+                </>
+              )}
             </div>
           )}
         </article>
